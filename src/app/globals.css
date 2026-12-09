@@ -34,7 +34,8 @@
 }
 
 html {
-  scroll-behavior: smooth;
+  /* Instant. Smooth scrolling on <html> makes Next.js open the next page mid-scroll. */
+  scroll-behavior: auto;
 }
 
 body {

@@ -180,6 +180,7 @@ export function FeaturedPortfolio({
           <div className="mt-10 flex justify-center">
             <Link
               href={fullPortfolioHref}
+              scroll={false}
               className="group inline-flex flex-col items-center gap-1 rounded-3xl bg-gradient-to-r from-teal-400 to-teal-500 px-10 py-5 text-center text-zinc-950 shadow-xl shadow-teal-500/30 transition hover:-translate-y-1 hover:shadow-teal-500/50 sm:px-14"
             >
               <span className="text-lg font-bold sm:text-xl">
@@ -236,6 +237,7 @@ export function FeaturedPortfolio({
           <div className="mt-12 flex flex-col items-center gap-3 text-center">
             <Link
               href={fullPortfolioHref}
+              scroll={false}
               className="inline-flex items-center gap-2 rounded-full bg-gradient-to-r from-teal-400 to-teal-500 px-7 py-3.5 text-sm font-semibold text-zinc-950 shadow-lg shadow-teal-500/25 transition hover:-translate-y-0.5 hover:shadow-teal-500/40"
             >
               See the full portfolio →

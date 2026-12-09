@@ -14,7 +14,7 @@ export function ProblemSelector() {
     setActive(id);
     document.getElementById(`problem-${id}`)?.scrollIntoView({
       behavior: "smooth",
-      block: "nearest",
+      block: "start",
     });
   }
 
@@ -70,6 +70,7 @@ export function ProblemSelector() {
                 </p>
                 <Link
                   href={`/constraints#${item.id}`}
+                  scroll={false}
                   className="mt-4 inline-flex text-sm font-semibold text-teal-300 hover:text-teal-200"
                 >
                   Read more about it

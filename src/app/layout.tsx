@@ -4,6 +4,7 @@ import "./globals.css";
 import { CalendlyHints } from "@/components/CalendlyHints";
 import { ContactPopup } from "@/components/ContactPopup";
 import { PageMotion } from "@/components/PageMotion";
+import { ScrollOnNavigate } from "@/components/ScrollOnNavigate";
 import { siteConfig } from "@/lib/site";
 
 const inter = Inter({
@@ -70,6 +71,7 @@ export default function RootLayout({
     <html lang="en-US" className={`${inter.variable} h-full`}>
       <body className="min-h-full antialiased">
         <CalendlyHints />
+        <ScrollOnNavigate />
         <PageMotion />
         {children}
         <ContactPopup />

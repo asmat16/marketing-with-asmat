@@ -36,6 +36,7 @@ export function Header({
             <Link
               key={item.href}
               href={item.href}
+              scroll={false}
               target={"external" in item && item.external ? "_blank" : undefined}
               rel={
                 "external" in item && item.external
@@ -93,6 +94,7 @@ export function Header({
               <li key={item.href}>
                 <Link
                   href={item.href}
+                  scroll={false}
                   target={"external" in item && item.external ? "_blank" : undefined}
                   rel={
                     "external" in item && item.external
