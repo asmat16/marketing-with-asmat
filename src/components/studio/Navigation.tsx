@@ -16,7 +16,7 @@ const links = [
 
 const menu = [
   { href: "/portfolio", label: "Case studies", note: "12 accounts, before and after", peek: "/portfolio/creative/kimith-limoncello.jpg" },
-  { href: "/#services", label: "Services", note: "One person, from ad to order", peek: "/portfolio/creative/performance-ac-technicians.jpg" },
+  { href: "/#services", label: "Services", note: "One team, from ad to order", peek: "/portfolio/creative/performance-ac-technicians.jpg" },
   { href: "/systems", label: "How I work", note: "Start with the sale", peek: "/portfolio/creative/kimith-wrap-tops.jpg" },
   { href: "/who-i-help", label: "Who I help", note: "DTC, services, agencies", peek: "/portfolio/creative/twin-cities-fence.jpg" },
   { href: "/blogs", label: "Insights", note: "Notes from the ad account", peek: "/portfolio/creative/kimith-dreams.jpg" },

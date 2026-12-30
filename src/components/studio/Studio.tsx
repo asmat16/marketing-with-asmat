@@ -114,7 +114,7 @@ export function Studio({ children, booking = false, hero = false }: {
                 </ul>
               </div>
               <div className="cta-r">
-                <p className="note">(Bring to the call)</p>
+                <p className="tag">Bring to the call</p>
                 <ol>
                   <li>Your store or landing page</li>
                   <li>A rough monthly ad budget</li>
@@ -178,6 +178,7 @@ export function Studio({ children, booking = false, hero = false }: {
                 <Link href="/disclaimer">Disclaimer</Link>
               </nav>
               <span>Remote, working with US brands</span>
+              <a className="to-top" href="#top">Back to top ↑</a>
             </div>
           </div>
         </footer>
@@ -187,6 +188,7 @@ export function Studio({ children, booking = false, hero = false }: {
             <span>Talk to Asmat<small>Replies on WhatsApp</small></span>
           </a>
         )}
+        <i className="progress" aria-hidden="true" />
         <CaseViewer />
         <StudioMotion />
       </div>
@@ -201,7 +203,7 @@ export function Intro({ label, children, description }: {
 }) {
   return (
     <div className="intro">
-      <p className="kicker">{label}</p>
+      <p className="tag">{label}</p>
       <h1>{children}</h1>
       {description && <p className="lead">{description}</p>}
     </div>

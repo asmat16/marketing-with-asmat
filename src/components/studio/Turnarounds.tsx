@@ -71,7 +71,7 @@ export function Turnarounds() {
         </fieldset>
         <div id="turnaround-story" className={`inv ${styles.panel}`} aria-live="polite" aria-atomic="true">
           <article key={current.slug}>
-            <p className="note">({current.client} · {current.metric})</p>
+            <p className="tag">{current.client} · {current.metric}</p>
             <div className={styles.outcome}>
               <div><strong>{current.from[0]}</strong>{current.from[1]}</div>
               <svg aria-hidden="true" viewBox="0 0 100 38" fill="none">

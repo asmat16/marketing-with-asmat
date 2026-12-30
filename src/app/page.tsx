@@ -99,7 +99,7 @@ export default function Home() {
       <section id="results" className="work inv" style={vars({ "--n": flight.length })}>
         <div className="pin">
           <div className="work-head">
-            <span>(Case studies)</span>
+            <span className="tag">Case studies</span>
             <span className="count"><b>01</b> / {String(flight.length).padStart(2, "0")}</span>
             <Link href="/portfolio">All {allCases.length} case studies <Arrow /></Link>
           </div>
@@ -146,8 +146,8 @@ export default function Home() {
 
       <section className="say" data-trail={creativeWork.slice(0, 10).map(({ src }) => src).join(",")}>
         <div className="trail" aria-hidden="true" />
-        <p className="note">(What I do)<em>(Move your pointer)</em></p>
-        <Fill className="sentence">I start with the sale and work backward to the ad. Media buying, creative, landing pages and tracking, run by one person.</Fill>
+        <p className="tag">What I do</p>
+        <Fill className="sentence">I start with the sale and work backward to the ad. Media buying, creative, landing pages and tracking, led by me and backed by my team.</Fill>
         <ul className="facts">
           {stats.map(([number, label]) => (
             <li key={label}><b>{number}</b><span>{label}</span></li>
@@ -161,7 +161,7 @@ export default function Home() {
 
       <section className="wall">
         <Head lines={["Some of the", "ads I’ve made"]}>
-          Static ads and creator videos for stores and service businesses. Point at a video to play it.
+          Static ads and creator videos for stores and service businesses. Tap or point at a video to play it.
         </Head>
         <AdWall />
         <div className="wall-foot">
@@ -171,15 +171,15 @@ export default function Home() {
       </section>
 
       <section id="services" className="svc">
-        <Head lines={["One person", "from ad to order"]}>
-          The person on your call is the person in your ad account.{" "}
+        <Head lines={["One team", "from ad to order"]}>
+          The person on your call leads the work in your ad account.{" "}
           <Link href="/systems">How I work</Link>
         </Head>
         <ul id="capabilities" className="svc-list">
           {services.map(([num, name, text, href, picture]) => (
             <li key={name}>
               <Link className="svc-row" href={href} data-peek={picture}>
-                <span className="index">({num})</span>
+                <span className="index">{num}</span>
                 <span className="svc-t">{name}</span>
                 <span className="svc-x">{text}</span>
                 <Arrow />
@@ -195,7 +195,7 @@ export default function Home() {
       <section className="method inv" style={vars({ "--n": acts.length + 1 })}>
         <div className="pin">
           <div className="work-head">
-            <span>(Start with the sale)</span>
+            <span className="tag">Start with the sale</span>
             <span className="bar"><i /></span>
             <Link href="/systems">The full method <Arrow /></Link>
           </div>
@@ -212,7 +212,7 @@ export default function Home() {
             ))}
             <article className="act act-end">
               <div className="act-in">
-                <p className="note">(Every week)</p>
+                <p className="tag">Every week</p>
                 <h3>Review and reinvest.</h3>
                 <p>I review which ads led to purchases and appointments. Then we decide what to pause, what to test and where another dollar could pay off.</p>
                 <BookLink />
@@ -223,7 +223,7 @@ export default function Home() {
       </section>
 
       <section className="lesson">
-        <p className="note">(What the dashboard leaves out)</p>
+        <p className="tag">What the dashboard leaves out</p>
         <Fill className="sentence">A cheap lead can be an expensive way to get a customer.</Fill>
       </section>
       <Turnarounds />
@@ -245,6 +245,7 @@ export default function Home() {
             </figure>
           ))}
         </div>
+        <p className="tag strip-tag">Brands I’ve made ads for</p>
         <div className="strip mq">
           {[false, true].map((copy) => (
             <ul key={String(copy)} className="mq-track" aria-hidden={copy || undefined}>
@@ -252,16 +253,25 @@ export default function Home() {
             </ul>
           ))}
         </div>
-        <p className="note strip-note">(Brands I’ve run ads or made creative for)</p>
+        
       </section>
 
       <section id="about" className="bio">
         <Head lines={["You talk to", "the person", "running your ads"]} />
+        <div className="founder">
+          <p className="tag">The founder’s story</p>
+          <blockquote>
+            <p>When I was building my career, there were moments when I wished someone could sit beside me, understand my challenges, show me what I was missing and help me find a better way forward.</p>
+            <p>I promised myself that if I ever built a company, I would become that person for others.</p>
+            <p>Today, alongside a team of talented people and the most powerful technology of our generation, that’s exactly what I’m building.</p>
+            <footer><strong>Asmat</strong> Founder</footer>
+          </blockquote>
+        </div>
         <div className="bio-grid">
           <div className="bio-values">
-            <p className="note">(My vision)</p>
+            <p className="tag">My vision</p>
             <p className="bio-vision">Every brand I work with should know what a new customer costs and which ad brought them in.</p>
-            <p className="note">(What I value)</p>
+            <p className="tag">What I value</p>
             <dl>
               {values.map(([name, text]) => (
                 <div key={name}><dt>{name}</dt><dd>{text}</dd></div>
@@ -273,7 +283,7 @@ export default function Home() {
               <Image src="/asmat-portrait.jpg" width={858} height={1024} sizes="(max-width: 899px) 60vw, 300px" alt="Asmat Ullah" />
             </div>
             <div className="bio-copy">
-              <p id="direct-answer">I’m Asmat Ullah, an independent media buyer and performance marketer. I work remotely with US brands, mostly Shopify stores in apparel, beauty and jewelry, and service businesses that rely on booked calls.</p>
+              <p id="direct-answer">I’m Asmat Ullah, founder of Marketing with Asmat, a media buyer and performance marketer. We work remotely with US brands, mostly Shopify stores in apparel, beauty and jewelry, and service businesses that rely on booked calls.</p>
               <p>I spent four years at an agency helping manage 30+ client accounts at a time. That’s where I learned to ask what happened after the lead came in.</p>
               <p>I use AI to sort customer feedback and draft creative variations. I choose what to test and where to spend based on your margins, orders and sales conversations.</p>
               <BookLink>Talk to me</BookLink>

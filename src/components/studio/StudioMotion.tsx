@@ -1,12 +1,20 @@
 "use client";
 
-import { useEffect, useRef } from "react";
+import { useEffect, useRef, useSyncExternalStore } from "react";
 import { usePathname } from "next/navigation";
 import Lenis from "lenis";
 
+/** People who ask for less motion, and screens too short for the pinned scenes (a phone on its side). */
+const CALM = "(prefers-reduced-motion: reduce), (max-height: 540px)";
+const watchCalm = (change: () => void) => {
+  const query = window.matchMedia(CALM);
+  query.addEventListener("change", change);
+  return () => query.removeEventListener("change", change);
+};
+
 const GAP = 1500;
 const REVEAL =
-  ".rv, .head, .cta-l, .wordmark, .svc-list > li, .facts > li, .rows > *, .quotes > figure, .lines > *, .directory > a, .journey-card, .questions > details, .cta-r li";
+  ".rv, .tag, .founder blockquote > *, .head, .cta-l, .wordmark, .svc-list > li, .facts > li, .rows > *, .quotes > figure, .lines > *, .directory > a, .journey-card, .questions > details, .cta-r li";
 const clamp = (value: number) => (value < 0 ? 0 : value > 1 ? 1 : value);
 const pageBox = (el: Element) => {
   const rect = el.getBoundingClientRect();
@@ -20,6 +28,7 @@ const pageBox = (el: Element) => {
 export function StudioMotion() {
   const cursor = useRef<HTMLDivElement>(null);
   const pathname = usePathname();
+  const calm = useSyncExternalStore(watchCalm, () => window.matchMedia(CALM).matches, () => false);
 
   useEffect(() => {
     const cur = cursor.current;
@@ -38,7 +47,36 @@ export function StudioMotion() {
     let vw = window.innerWidth;
     const flag = () => root.classList.toggle("scrolled", window.scrollY > vh * 0.6);
 
-    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+    // Links to a place on this page scroll there every time, even when the address already points to it.
+    let lenis: Lenis | null = null;
+    listen(
+      root,
+      "click",
+      (event: MouseEvent) => {
+        if (event.button || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+        const href = (event.target as Element).closest?.<HTMLAnchorElement>("a[href*='#']")?.getAttribute("href") ?? "";
+        const id = href.startsWith("#") ? href.slice(1) : pathname === "/" && href.startsWith("/#") ? href.slice(2) : "";
+        const target = id ? document.getElementById(id) : null;
+        if (!target) return;
+        event.preventDefault();
+        const top = id === "top";
+        history.replaceState(null, "", top ? pathname : `#${id}`);
+        // Wait for the full-screen menu to let go of the page first.
+        window.setTimeout(() => {
+          const y = top ? 0 : target.getBoundingClientRect().top + window.scrollY - 80;
+          if (lenis) {
+            lenis.start();
+            lenis.scrollTo(y, { duration: 1.4, force: true });
+          } else window.scrollTo({ top: y, behavior: calm ? "auto" : "smooth" });
+        }, 40);
+      },
+      false,
+    );
+
+    if (calm) {
+      // Put everything back in the normal page flow.
+      delete document.documentElement.dataset.motion;
+      all(".stage, .plane").forEach((el) => ["transform", "opacity", "visibility", "pointer-events"].forEach((name) => el.style.removeProperty(name)));
       flag();
       listen(window, "scroll", flag);
       return () => cleanups.forEach((fn) => fn());
@@ -50,28 +88,11 @@ export function StudioMotion() {
     const fine = window.matchMedia("(hover: hover) and (pointer: fine)").matches;
 
     // ---------- smooth scrolling on desktop pointers ----------
-    let lenis: Lenis | null = null;
     if (fine) {
       lenis = new Lenis({ lerp: 0.11, smoothWheel: true });
       all(".menu-in, textarea").forEach((el) => el.setAttribute("data-lenis-prevent", ""));
       listen(window, "studio:menu", (event: CustomEvent<boolean>) => (event.detail ? lenis?.stop() : lenis?.start()));
     }
-    listen(
-      root,
-      "click",
-      (event: MouseEvent) => {
-        const link = (event.target as Element).closest?.<HTMLAnchorElement>('a[href^="#"]');
-        const id = link?.getAttribute("href")?.slice(1);
-        const target = id ? document.getElementById(id) : null;
-        if (!target) return;
-        event.preventDefault();
-        history.replaceState(null, "", `#${id}`);
-        if (lenis) lenis.scrollTo(target, { offset: -80 });
-        else target.scrollIntoView({ behavior: "smooth" });
-      },
-      false,
-    );
-
     // ---------- scenes ----------
     const hero = one(".hero");
     const heroPin = one(".hero .pin");
@@ -93,6 +114,8 @@ export function StudioMotion() {
     const fills = all(".fill").map((el) => ({ el, words: all(".w", el), lit: -1, top: 0, h: 0 }));
     const opens = all("[data-open]").map((el) => ({ el, top: 0, h: 0 }));
     const drifts = all("[data-drift]").map((el) => ({ el, k: Number(el.dataset.drift) || 1, top: 0, h: 0 }));
+    const progress = one(".progress");
+    let pageH = 0;
     const rules = all("[data-line]").map((el) => ({ el, top: 0, h: 0 }));
     const M = { heroTop: 0, heroH: 0, pupil: 0, far: 0, workTop: 0, workH: 0, farOut: 0, methodTop: 0, methodH: 0 };
     const opacity = new WeakMap<HTMLElement, number>();
@@ -101,6 +124,7 @@ export function StudioMotion() {
     function measure() {
       vh = window.innerHeight;
       vw = window.innerWidth;
+      pageH = html.scrollHeight;
       [...fills, ...opens].forEach((item) => Object.assign(item, pageBox(item.el)));
       rules.forEach((item) => Object.assign(item, pageBox(item.el.parentElement ?? item.el)));
       drifts.forEach((item) => {
@@ -138,6 +162,7 @@ export function StudioMotion() {
     let nearest = -1;
     function frame(y: number) {
       flag();
+      progress?.style.setProperty("--sp", clamp(y / Math.max(1, pageH - vh)).toFixed(4));
 
       // 1. The headline comes closer while the pupil opens into the next scene.
       if (hero && stage && irisIn && y < M.heroTop + M.heroH) {
@@ -211,12 +236,27 @@ export function StudioMotion() {
       });
     }
 
+    // Big numbers count up the first time they are seen.
+    function countUp(el: HTMLElement | null) {
+      const [, before, digits, after] = el?.textContent?.match(/^(\D*)(\d+)(.*)$/) ?? [];
+      if (!el || !digits) return;
+      const text = el.textContent ?? "";
+      const start = performance.now();
+      const step = (now: number) => {
+        const t = clamp((now - start) / 1400);
+        el.textContent = t < 1 ? `${before}${Math.round(Number(digits) * (1 - Math.pow(1 - t, 4)))}${after}` : text;
+        if (t < 1 && el.isConnected) requestAnimationFrame(step);
+      };
+      requestAnimationFrame(step);
+    }
+
     // ---------- reveals ----------
     const reveal = new IntersectionObserver(
       (entries) =>
         entries.forEach((entry) => {
           if (!entry.isIntersecting) return;
           entry.target.classList.add("in");
+          if (entry.target.matches(".facts > li")) countUp(entry.target.querySelector("b"));
           reveal.unobserve(entry.target);
         }),
       { rootMargin: "0px 0px -8% 0px" },
@@ -524,7 +564,7 @@ export function StudioMotion() {
     }
 
     return () => cleanups.forEach((fn) => fn());
-  }, [pathname]);
+  }, [pathname, calm]);
 
   return <div ref={cursor} className="cur" aria-hidden="true"><i><b /></i></div>;
 }

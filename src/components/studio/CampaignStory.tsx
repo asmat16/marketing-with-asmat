@@ -39,7 +39,7 @@ export function CampaignStory() {
   useGSAP(
     () => {
       const mm = gsap.matchMedia();
-      mm.add("(prefers-reduced-motion: no-preference)", () => {
+      mm.add("(prefers-reduced-motion: no-preference) and (min-height: 541px)", () => {
         const captions = gsap.utils.toArray<HTMLElement>("[data-step]");
         gsap.set(captions.slice(1), { y: 24 });
         gsap.set("[data-bar]", { "--grow": 0 });
@@ -87,7 +87,7 @@ export function CampaignStory() {
         <div className={`wrap ${styles.layout}`}>
           <div className={styles.top}>
             <div>
-              <p className="note">(One account, up close)</p>
+              <p className="tag">One account, up close</p>
               <h2 id="story-title">Five weeks inside one ad account</h2>
               <div className={styles.steps}>
                 {steps.map((text) => (

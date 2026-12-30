@@ -14,7 +14,7 @@ const inter = Inter({
   preload: true,
 });
 
-const motionGate = `if(!matchMedia("(prefers-reduced-motion: reduce)").matches){var d=document.documentElement;d.dataset.motion="on";setTimeout(function(){if(!window.__studio)delete d.dataset.motion},5000)}`;
+const motionGate = `if(!matchMedia("(prefers-reduced-motion: reduce), (max-height: 540px)").matches){var d=document.documentElement;d.dataset.motion="on";setTimeout(function(){if(!window.__studio)delete d.dataset.motion},5000)}`;
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteConfig.url),

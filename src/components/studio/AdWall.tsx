@@ -6,11 +6,15 @@ import { creativeWork, ugcVideos, type UgcVideo } from "@/lib/case-studies";
 
 const half = Math.ceil(creativeWork.length / 2);
 
-/** Creator video: the poster until someone points at it, then the clip. */
+/** Creator video: the poster until someone points at it or taps it, then the clip. */
 function Clip({ video }: { video: UgcVideo }) {
   const [playing, setPlaying] = useState(false);
   return (
-    <li className="tile" data-cursor="Play" onPointerEnter={() => setPlaying(true)} onPointerLeave={() => setPlaying(false)}>
+    <li className="tile" data-cursor="Play" 
+      onPointerEnter={(event) => event.pointerType === "mouse" && setPlaying(true)}
+      onPointerLeave={(event) => event.pointerType === "mouse" && setPlaying(false)}
+      onPointerUp={(event) => event.pointerType !== "mouse" && setPlaying((on) => !on)}
+    >
       <Image src={video.poster} width={360} height={640} sizes="220px" alt={`${video.title}, ${video.category}`} />
       {playing && <video src={video.src} poster={video.poster} muted loop playsInline autoPlay aria-hidden="true" />}
     </li>

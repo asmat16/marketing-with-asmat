@@ -37,7 +37,7 @@ export function PortfolioSlideshow({ folder }: { folder: PortfolioFolder }) {
             href="/portfolio"
             className="text-xs font-medium text-teal-400/90 transition-colors hover:text-teal-300"
           >
-            ← All folders
+            ← All case studies
           </Link>
           <h1 className="mt-2 text-2xl font-bold text-white sm:text-3xl">
             {folder.title}
