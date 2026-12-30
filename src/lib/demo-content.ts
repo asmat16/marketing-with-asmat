@@ -14,7 +14,7 @@ export const demoHero = {
   headlineAccent: "AI-ready paid growth systems",
   headlineAfter: " that turn ad spend into revenue.",
   support:
-    "7+ years and $20M+ in managed ad spend. Media buying, customer intelligence, creative strategy, CRO, and measurement, with AI used to speed research and analysis so the system keeps learning.",
+    "8+ years and $20M+ in managed ad spend. Media buying, customer intelligence, creative strategy, CRO, and measurement, with AI used to speed research and analysis so the system keeps learning.",
   primaryCta: "Diagnose your growth system",
   secondaryCta: "View case studies",
   specializingLabel: "Specializing in",
@@ -154,7 +154,7 @@ export const demoFaqs = [
   },
   {
     q: "Can I hire you through Upwork?",
-    a: "Yes. I'm Top Rated Plus on Upwork with 7+ years of paid media experience. You can hire there for escrow protection, or work directly after the strategy call.",
+    a: "Yes. I'm Top Rated Plus on Upwork with 8+ years of paid media experience. You can hire there for escrow protection, or work directly after the strategy call.",
   },
   {
     q: "Can you help with creative strategy, not just media buying?",
@@ -194,7 +194,7 @@ export const demoFaqs = [
   },
   {
     q: "Who should I hire as a media buyer for a US brand?",
-    a: "Hire for proof that matches the model: purchases and ROAS for e-commerce, qualified leads and booked meetings for lead gen. The work is in English, with Top Rated Plus history on Upwork, 7+ years, and $20M+ in managed ad spend.",
+    a: "Hire for proof that matches the model: purchases and ROAS for e-commerce, qualified leads and booked meetings for lead gen. The work is in English, with Top Rated Plus history on Upwork, 8+ years, and $20M+ in managed ad spend.",
   },
   {
     q: "Can you run ads for a US business remotely?",
@@ -214,7 +214,7 @@ export const demoResultsHeading = {
   label: "Results",
   title: "Decision experience, measured in the account",
   description:
-    "7+ years and $20M+ in managed spend across e-commerce sales, real estate, and home service lead gen. The proof is what the accounts did, not a new job title.",
+    "8+ years and $20M+ in managed spend across e-commerce sales, real estate, and home service lead gen. The proof is what the accounts did, not a new job title.",
 } as const;
 
 export const demoCredentialsBlurb =
@@ -256,7 +256,7 @@ export const demoSeoSections = [
     title: "E-commerce and DTC media buyer for ads that sell",
     paragraphs: [
       "Online stores need sales, not more leads. I run Meta (Facebook and Instagram) and Google for Shopify and DTC brands around purchases, catalog ads, Shopping, and Performance Max, with creative and tracking built for ROAS.",
-      "With 7+ years in paid media and $20M+ in managed spend, the decisions are about offer, message, and what the purchase data says to do next. Every account includes pixel and CAPI setup and a weekly read of what actually sells.",
+      "With 8+ years in paid media and $20M+ in managed spend, the decisions are about offer, message, and what the purchase data says to do next. Every account includes pixel and CAPI setup and a weekly read of what actually sells.",
     ],
   },
   {
@@ -304,7 +304,7 @@ export const demoSeoSections = [
     title: "Hire a media buyer you can actually reach",
     paragraphs: [
       "If you searched for a media buyer, a Meta ads expert, or a Google ads specialist in the US, the next step is a diagnosis, not a form maze. Book a free strategy call, email, WhatsApp, or hire on LinkedIn.",
-      "I run paid acquisition for businesses in the United States. You get senior Meta, Google, and TikTok work, 7+ years and $20M+ in managed spend.",
+      "I run paid acquisition for businesses in the United States. You get senior Meta, Google, and TikTok work, 8+ years and $20M+ in managed spend.",
     ],
   },
 ] as const;

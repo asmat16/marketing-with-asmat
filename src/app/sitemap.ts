@@ -1,5 +1,6 @@
 import type { MetadataRoute } from "next";
 import { blogPosts } from "@/lib/blog";
+import { allCases } from "@/lib/case-studies";
 import { portfolioFolders } from "@/lib/portfolio";
 import { siteConfig } from "@/lib/site";
 
@@ -56,6 +57,16 @@ export default function sitemap(): MetadataRoute.Sitemap {
       changeFrequency: "monthly",
       priority: 0.85,
     },
+    ...allCases.map(({ slug }) => ({
+      url: `${siteConfig.url}/case-studies/${slug}`,
+      changeFrequency: "monthly" as const,
+      priority: 0.85,
+    })),
+    ...["privacy", "terms", "disclaimer"].map((page) => ({
+      url: `${siteConfig.url}/${page}`,
+      changeFrequency: "yearly" as const,
+      priority: 0.3,
+    })),
     ...portfolioFolders
       .filter((folder) => folder.index !== false)
       .map((folder) => ({

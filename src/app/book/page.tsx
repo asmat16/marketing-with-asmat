@@ -1,10 +1,7 @@
 import type { Metadata } from "next";
-import Link from "next/link";
-import { CalendlyEmbed } from "@/components/CalendlyEmbed";
-import { Footer } from "@/components/Footer";
-import { Header } from "@/components/Header";
-import { footerBlurb } from "@/lib/foundation";
-import { pageMeta } from "@/lib/site";
+import Image from "next/image";
+import { Arrow, BrandMark, Intro, Studio } from "@/components/studio/Studio";
+import { pageMeta, siteConfig } from "@/lib/site";
 
 export const metadata: Metadata = {
   ...pageMeta({
@@ -18,33 +15,27 @@ export const metadata: Metadata = {
 
 export default function BookPage() {
   return (
-    <>
-      <Header />
-      <main className="min-h-screen bg-[var(--background)] pt-24 pb-16">
-        <div className="mx-auto w-full max-w-5xl">
-          <Link
-            href="/"
-            className="text-sm text-zinc-500 transition-colors hover:text-white"
-          >
-            ← Back to home
-          </Link>
-          <h1
-            data-split
-            className="mt-6 text-3xl font-bold tracking-tight text-white sm:text-4xl"
-          >
-            Fifteen minutes on the problem
-          </h1>
-          <p className="mt-4 max-w-2xl text-lg text-zinc-400">
-            Pick a time. Bring your ad account, your store or landing page
-            link, and the one thing you want to fix first.
-          </p>
-
-          <div className="mt-8">
-            <CalendlyEmbed minHeight={750} />
-          </div>
+    <Studio booking>
+      <div className="wrap booking">
+        <div>
+          <Image src="/asmat-hero.png" width={88} height={88} alt="Asmat Ullah" />
+          <Intro label="Free 15-minute strategy call" description="Bring your website, monthly ad spend and one number you want to improve. We’ll pick the first change I’d test, whether or not we work together.">
+            Let’s talk <em>growth.</em>
+          </Intro>
+          <a className="text-link" href={siteConfig.calendly.eventUrl} target="_blank" rel="noopener noreferrer">
+            Open directly in Calendly <Arrow />
+          </a>
         </div>
-      </main>
-      <Footer blurb={footerBlurb} />
-    </>
+        <div className="calendar">
+          <p><span className="brand"><BrandMark /></span><span className="note">Free 15-minute call</span></p>
+          <iframe
+          title={siteConfig.calendly.eventName}
+          src={`${siteConfig.calendly.eventUrl}?embed=true&${siteConfig.calendly.embedParams}`}
+          width="100%"
+          height="790"
+          />
+        </div>
+      </div>
+    </Studio>
   );
 }

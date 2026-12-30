@@ -1,8 +1,6 @@
 import { ImageResponse } from "next/og";
-import { siteConfig } from "@/lib/site";
 
-export const alt =
-  "More sales and booked calls from the ads you already run.";
+export const alt = "Turn ad spend into paying customers with Asmat Ullah.";
 export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
 
@@ -17,7 +15,7 @@ export default function OgImage() {
           flexDirection: "column",
           justifyContent: "center",
           padding: 72,
-          background: "linear-gradient(135deg, #14141f 0%, #1c1c2a 50%, #232334 100%)",
+          background: "#eaeae7",
           fontFamily: "system-ui, sans-serif",
         }}
       >
@@ -29,41 +27,36 @@ export default function OgImage() {
             marginBottom: 32,
           }}
         >
-          <div
-            style={{
-              width: 12,
-              height: 12,
-              borderRadius: "50%",
-              background: "#2dd4bf",
-            }}
-          />
-          <span style={{ color: "#2dd4bf", fontSize: 22, fontWeight: 600 }}>
+          <svg width="40" height="34" viewBox="0 0 40 34" fill="#111210">
+            <path d="M0 33 15 1h10L10 33H0ZM17.3 28 26.8 7.8 39 33H28.3l-2.2-5Z" />
+          </svg>
+          <span style={{ color: "#111210", fontSize: 26, fontWeight: 600 }}>
             Marketing with Asmat
           </span>
         </div>
         <div
           style={{
-            fontSize: 40,
+            fontSize: 82,
             fontWeight: 700,
-            color: "#fafafa",
+            color: "#111210",
             lineHeight: 1.15,
             maxWidth: 980,
             letterSpacing: "-0.02em",
           }}
         >
-          More sales and booked calls from the ads you already run.
+          Turn ad spend into paying customers.
         </div>
         <div
           style={{
             fontSize: 28,
             fontWeight: 500,
-            color: "#a1a1aa",
+            color: "#565751",
             marginTop: 16,
             maxWidth: 800,
             lineHeight: 1.3,
           }}
         >
-          Paid ads · Creative · Funnels · Tracking · Automations
+          Meta and Google Ads for US eCommerce and service businesses
         </div>
         <div
           style={{
@@ -72,14 +65,14 @@ export default function OgImage() {
             marginTop: 48,
           }}
         >
-          {["$20M+ ad spend", "7+ years", "Top Rated Plus"].map((stat) => (
+          {["$20M+ ad spend", "8+ years", "Top Rated Plus"].map((stat) => (
             <div
               key={stat}
               style={{
                 padding: "12px 24px",
                 borderRadius: 999,
-                border: "1px solid rgba(45, 212, 191, 0.35)",
-                color: "#e4e4e7",
+                background: "#111210",
+                color: "#eaeae7",
                 fontSize: 22,
               }}
             >

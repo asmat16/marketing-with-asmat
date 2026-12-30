@@ -1,5 +1,4 @@
-import { blogPosts } from "@/lib/blog";
-import { foundationFaqs } from "@/lib/foundation";
+import { buyerQuestions, homeTitle } from "@/lib/positioning";
 import { siteConfig } from "@/lib/site";
 
 export function JsonLd() {
@@ -23,7 +22,7 @@ export function JsonLd() {
         "@type": "WebPage",
         "@id": `${siteConfig.url}/#webpage`,
         url: siteConfig.url,
-        name: "Meta and Google Ads for US DTC Brands",
+        name: homeTitle,
         description: siteConfig.description,
         inLanguage: "en-US",
         isPartOf: { "@id": websiteId },
@@ -50,14 +49,16 @@ export function JsonLd() {
       {
         "@type": "Person",
         "@id": personId,
-        name: "Asmat",
-        jobTitle: "Performance marketer for US DTC brands and lead gen",
+        name: "Asmat Ullah",
+        jobTitle: "Media buyer and performance marketer",
         url: siteConfig.url,
         email: siteConfig.email,
         telephone: siteConfig.phone,
         image: `${siteConfig.url}/asmat-portrait.jpg`,
         knowsLanguage: "en",
         knowsAbout: [
+          "Customer acquisition strategy",
+          "AI-assisted performance marketing",
           "Meta Ads",
           "Google Ads",
           "Shopify advertising",
@@ -84,7 +85,7 @@ export function JsonLd() {
         ],
       },
       {
-        "@type": "ProfessionalService",
+        "@type": "Organization",
         "@id": businessId,
         name: siteConfig.name,
         url: siteConfig.url,
@@ -92,15 +93,10 @@ export function JsonLd() {
         email: siteConfig.email,
         telephone: siteConfig.phone,
         image: `${siteConfig.url}/opengraph-image`,
-        priceRange: "$$",
         founder: { "@id": personId },
         areaServed: {
           "@type": "Country",
           name: "United States",
-        },
-        address: {
-          "@type": "PostalAddress",
-          addressCountry: "US",
         },
         contactPoint: [
           {
@@ -112,15 +108,6 @@ export function JsonLd() {
             areaServed: "US",
             url: `${siteConfig.url}/book`,
           },
-        ],
-        serviceType: [
-          "Meta Ads for DTC brands",
-          "Google Ads for e-commerce",
-          "Creative strategy",
-          "Funnel and landing pages",
-          "CRM and email follow-up",
-          "Lead generation ads",
-          "Remote media buying for US brands",
         ],
         knowsAbout: [
           "Google Ads",
@@ -185,7 +172,7 @@ export function JsonLd() {
         "@id": `${siteConfig.url}/#faq`,
         url: `${siteConfig.url}/#answers`,
         isPartOf: { "@id": websiteId },
-        mainEntity: foundationFaqs.map((item) => ({
+        mainEntity: buyerQuestions.map((item) => ({
           "@type": "Question",
           name: item.q,
           acceptedAnswer: {
@@ -212,18 +199,6 @@ export function JsonLd() {
           },
           name: siteConfig.calendly.eventName,
         },
-      },
-      {
-        "@type": "ItemList",
-        name: "Guides for US brands",
-        itemListElement: blogPosts
-          .filter((post) => !post.noindex)
-          .map((post, index) => ({
-            "@type": "ListItem",
-            position: index + 1,
-            url: `${siteConfig.url}/blogs/${post.slug}`,
-            name: post.title,
-          })),
       },
     ],
   };

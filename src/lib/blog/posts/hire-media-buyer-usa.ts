@@ -41,7 +41,7 @@ export const hireMediaBuyerUsa: BlogPost = {
   ],
   content: `People type “best media buyer” into Google when ads already feel expensive. They want a person who can run [Meta and Google ads that actually sell](/blogs/ecommerce-meta-google-ads-that-sell), or who can fill a calendar with qualified calls.
 
-I am that operator for US brands: 7+ years, $20M+ in ad spend, Top Rated Plus on Upwork. This page is the hiring brief I wish clients had before they wasted a quarter on the wrong partner.
+I am that operator for US brands: 8+ years, $20M+ in ad spend, Top Rated Plus on Upwork. This page is the hiring brief I wish clients had before they wasted a quarter on the wrong partner.
 
 ## What the best media buyers actually own
 

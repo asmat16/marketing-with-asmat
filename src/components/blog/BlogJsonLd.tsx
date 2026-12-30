@@ -22,7 +22,8 @@ export function BlogJsonLd({ post }: { post: BlogPost }) {
     },
     author: {
       "@type": "Person",
-      name: "Asmat",
+      "@id": `${siteConfig.url}/#asmat`,
+      name: "Asmat Ullah",
       url: siteConfig.url,
       jobTitle: "Performance marketer for DTC brands and lead gen",
       sameAs: [

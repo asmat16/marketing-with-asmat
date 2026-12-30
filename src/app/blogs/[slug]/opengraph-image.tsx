@@ -24,8 +24,7 @@ export default async function OgImage({
           flexDirection: "column",
           justifyContent: "center",
           padding: 72,
-          background:
-            "linear-gradient(135deg, #14141f 0%, #1c1c2a 50%, #232334 100%)",
+          background: "#171714",
         }}
       >
         <div
@@ -34,12 +33,12 @@ export default async function OgImage({
             alignItems: "center",
             gap: 12,
             marginBottom: 28,
-            color: "#2dd4bf",
+            color: "#ff7446",
             fontSize: 22,
             fontWeight: 600,
           }}
         >
-          Marketing with Asmat · {category}
+          Asmat Ullah · {category}
         </div>
         <div
           style={{
@@ -55,11 +54,11 @@ export default async function OgImage({
         <div
           style={{
             marginTop: 28,
-            color: "#a1a1aa",
+            color: "#d6d5ce",
             fontSize: 24,
           }}
         >
-          Meta Ads, Google Ads, creative, funnel, and CRM for DTC and lead gen
+          Media buying and customer acquisition · Marketing with Asmat
         </div>
       </div>
     ),

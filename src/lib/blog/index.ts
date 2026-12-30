@@ -1,4 +1,5 @@
 import { googleAdsHvac } from "./posts/google-ads-hvac";
+import { hiringAiMarketer } from "./posts/hiring-ai-marketer";
 import { metaAdsMedSpa } from "./posts/meta-ads-med-spa";
 import { costPerLead } from "./posts/cost-per-lead";
 import { medSpaHomeService } from "./posts/med-spa-home-service";
@@ -18,6 +19,7 @@ import type { BlogPost } from "./types";
 export type { BlogPost, BlogFaq } from "./types";
 
 export const blogPosts: BlogPost[] = [
+  hiringAiMarketer,
   adsCreativeFunnelSystem,
   homeServiceLeadsNotBookings,
   hireRemoteGrowthOperator,

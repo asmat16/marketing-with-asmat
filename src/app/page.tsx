@@ -1,326 +1,311 @@
-import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
-import { AnswerHub } from "@/components/AnswerHub";
-import { BlogInsights } from "@/components/BlogInsights";
-import { BookSection } from "@/components/BookSection";
-import { Contact } from "@/components/Contact";
-import { CtaBanner } from "@/components/CtaBanner";
-import { Faq } from "@/components/Faq";
-import { FeaturedPortfolio } from "@/components/FeaturedPortfolio";
-import { Footer } from "@/components/Footer";
+import type { CSSProperties } from "react";
 import { JsonLd } from "@/components/JsonLd";
-import { Header } from "@/components/Header";
-import { Hero } from "@/components/Hero";
-import { ScrollToTop } from "@/components/ScrollToTop";
-import { StickyMobileCta } from "@/components/StickyMobileCta";
-import { TestimonialTicker } from "@/components/TestimonialTicker";
-import { Testimonials } from "@/components/Testimonials";
-import { ProblemSelector } from "@/components/foundation/ProblemSelector";
-import { ReachOut } from "@/components/foundation/ReachOut";
-import { WorkJourney } from "@/components/foundation/WorkJourney";
-import { demoChannels, demoWhatsapp } from "@/lib/demo-content";
-import {
-  capabilities,
-  footerBlurb,
-  foundationFaqs,
-  foundationHero,
-  foundationNav,
-  foundationProof,
-  foundationStats,
-  foundationStudies,
-  problemCards,
-} from "@/lib/foundation";
+import { AdWall } from "@/components/studio/AdWall";
+import { CampaignStory } from "@/components/studio/CampaignStory";
+import { Arrow, BookLink, Fill, Head, Questions, Studio } from "@/components/studio/Studio";
+import { Turnarounds } from "@/components/studio/Turnarounds";
+import { blogPosts, formatBlogDate } from "@/lib/blog";
+import { allCases, creativeWork, ugcVideos } from "@/lib/case-studies";
+import { journeys } from "@/lib/journeys";
+import { buyerQuestions, homeTitle } from "@/lib/positioning";
+import { testimonials } from "@/lib/testimonials";
 import { pageMeta, siteConfig } from "@/lib/site";
-import { ContactMeButton } from "@/components/ContactMeButton";
 
-function ContactMe() {
-  return (
-    <div className="border-t border-white/[0.08] py-8">
-      <div className="page-shell flex justify-center">
-        <ContactMeButton className="inline-flex h-12 items-center justify-center rounded-full bg-gradient-to-r from-teal-400 to-teal-500 px-8 text-sm font-bold text-zinc-950 shadow-md shadow-teal-500/20" />
-      </div>
-    </div>
-  );
-}
-
-export const metadata: Metadata = pageMeta({
-  title: "Meta and Google Ads for US DTC Brands",
+export const metadata = pageMeta({
+  title: homeTitle,
   description: siteConfig.description,
-  ogTitle: "More sales and booked calls from the ads you already run.",
+  ogTitle: "Turn ad spend into paying customers with Asmat Ullah",
 });
+
+const vars = (values: Record<string, string | number>) => values as CSSProperties;
+
+// The fly-through: five case studies, each placed a little off the centre line.
+const flight = allCases.slice(0, 5);
+const offsets = [[-0.9, 0.3], [1, 0], [-0.6, 0.4], [0.9, 0.1], [-0.9, 0.2]];
+const shortName = (client: string) =>
+  client.startsWith("Performance Air") ? "Performance AC" : client.split(" (")[0];
+
+const stats = [
+  ["$20M+", "ad spend managed"],
+  ["$100M", "revenue generated"],
+  ["8+", "years in media buying"],
+];
+
+const services = [
+  ["01", "Media buying", "I manage budgets and campaigns on Meta and Google, including Search, Shopping and Performance Max. We agree on what you can afford to pay for a customer before we scale.", "/systems#ads", "/portfolio/case-studies/kimith-meta.jpg"],
+  ["02", "Creative strategy", "I turn customer reviews, objections and product launches into ad concepts, scripts and briefs. Each week we test new angles against what’s already selling.", "/systems#content", "/portfolio/creative/kimith-limoncello.jpg"],
+  ["03", "Offers & landing pages", "I follow the click through your Shopify store or booking page. If an ad promises a bundle or a quote, buyers should find it without hunting for it.", "/systems#funnel", "/portfolio/creative/performance-ac-services.jpg"],
+  ["04", "Tracking & follow-up", "I reconcile Meta and Google conversions with orders or booked calls, then build email and SMS follow-up for abandoned carts and unanswered leads.", "/systems#tracking", "/portfolio/case-studies/performance-ac-leadgen.jpg"],
+];
+
+const acts = [
+  ["01", "Start with a target.", "For a store, I start with order value, product cost, shipping and returns. For a service business, I look at how often a booked call becomes a customer and what that job is worth. That tells us what we can afford to pay."],
+  ["02", "Listen to buyers.", "I look for patterns in customer reviews, support tickets and sales objections. AI helps group similar comments. I go back to the original words before writing a brief."],
+  ["03", "Test a reason to buy.", "A product demonstration, a customer story and a price comparison answer different questions. I write the hooks, scripts and briefs around the question most likely to stop a purchase."],
+  ["04", "Follow the click.", "I walk through the page on a phone. Does the advertised product appear first? Can buyers see the price and delivery terms? Can a prospect book without waiting for a callback?"],
+];
+
+const values = [
+  ["Honest numbers", "If an ad is losing money, you hear it from me first."],
+  ["Respect for your budget", "I agree on a target with you before I spend more."],
+  ["Plain words", "You get short updates you can read without a glossary."],
+  ["Always learning", "Every test, good or bad, teaches us what to try next."],
+];
+
+const brands = [...new Set(["KIMITH", "The Lovery", "Performance AC", "Ketolibriyum", "Wojo Media", ...creativeWork.map(({ brand }) => brand)])];
+const posts = blogPosts.filter((post) => !post.noindex).slice(0, 4);
 
 export default function Home() {
   return (
-    <>
+    <Studio hero>
       <JsonLd />
-      <TestimonialTicker />
-      <Header home="/" ctaLabel="Book a call" navItems={foundationNav} />
-      <main className="min-h-screen bg-[var(--background)] pb-20 md:pb-0">
-        <Hero
-          copy={foundationHero}
-          stats={foundationStats}
-          primaryHref="#contact"
-          secondaryHref={siteConfig.links.book}
-          imageSrc="/asmat-portrait.jpg"
-          portrait
-        />
 
-        <Testimonials
-          label="Client words"
-          title="What my clients say about me"
-          description="Real people I worked with. Their words. Their LinkedIn."
-        />
-        <ReachOut />
-        <ContactMe />
-
-        <section className="border-t border-white/[0.08] py-16 sm:py-20">
-          <div className="page-shell">
-            <article
-              data-reveal
-              className="rounded-2xl border border-teal-500/25 bg-teal-500/5 p-6 sm:p-8"
-            >
-              <h2 className="text-xl font-semibold text-white sm:text-2xl">
-                DTC brands and lead gen businesses in the United States
-              </h2>
-              <p
-                id="direct-answer"
-                className="mt-4 max-w-3xl text-base leading-relaxed text-zinc-300"
-              >
-                Marketing with Asmat is a performance marketer for United
-                States DTC brands and lead gen businesses. I work with stores
-                that sell online. Women&apos;s apparel, skincare, beauty,
-                jewelry, and other DTC brands, most of them on Shopify. I also
-                run lead gen for B2B and B2C companies that need qualified
-                calls, not cheap form fills. Meta Ads. Google Ads. TikTok and
-                LinkedIn when they fit. Creative, funnel, tracking, and
-                follow-up. $20M+ managed. The goal is sales, ROAS, and
-                qualified leads that turn into customers.
-              </p>
-            </article>
-
-            <div className="mt-12 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-              {problemCards.map((card) => (
-                <article
-                  key={card.title}
-                  data-reveal
-                  className="rounded-2xl border border-white/10 bg-[var(--card)] p-6"
-                >
-                  <h3 className="text-lg font-semibold text-white">{card.title}</h3>
-                  <p className="mt-2 text-sm leading-relaxed text-zinc-400">
-                    {card.question}
-                  </p>
-                </article>
-              ))}
-            </div>
-          </div>
-        </section>
-
-        <WorkJourney />
-        <ContactMe />
-
-        <section className="border-t border-white/[0.08] bg-[var(--surface)] py-24 sm:py-28">
-          <div className="page-shell max-w-3xl">
-            <p className="text-xs font-medium tracking-widest text-teal-400/90 uppercase">
-              Me and AI
+      <section className="hero">
+        <div className="pin">
+          <div className="stage">
+            <p className="kick">
+              <span>(Media buyer · Meta &amp; Google Ads)</span>
+              <span>(Remote, working with US brands)</span>
+              <span>($20M+ ad spend managed)</span>
             </p>
-            <h2 data-split className="mt-3 text-3xl font-bold tracking-tight text-white sm:text-4xl">
-              AI can help. It cannot replace a person on the ads.
-            </h2>
-            <div data-reveal className="mt-6 space-y-4 text-base leading-relaxed text-zinc-400">
-              <p>
-                AI is doing a lot of work now. Research. First drafts. Fast
-                reads of a report. That is useful. I use it.
-              </p>
-              <p>
-                AI cannot sit in your account and decide like a person.
-                It does not have your customer in mind. It does not feel when
-                an ad is tired. It does not know when a buyer needs one more
-                reason to check out. That takes human judgment. Emotional
-                intelligence. Campaign decisions.
-              </p>
-              <p>
-                You cannot sit on a computer, turn on AI, and call the ads
-                done. I will run the work. I will use AI where it saves time.
-                My skill with it matters more than the tool by itself.
-              </p>
-            </div>
-          </div>
-        </section>
-
-        <section
-          id="capabilities"
-          className="scroll-mt-28 border-t border-white/[0.08] py-24 sm:py-28"
-        >
-          <div className="page-shell">
-            <p className="text-xs font-medium tracking-widest text-teal-400/90 uppercase">
-              What I do
-            </p>
-            <h2 data-split className="mt-3 max-w-3xl text-3xl font-bold tracking-tight text-white sm:text-4xl">
-              The work from first click to the sale
-            </h2>
-            <ol className="mt-12 grid gap-4 sm:grid-cols-2">
-              {capabilities.map((item) => (
-                <li
-                  key={item.step}
-                  data-reveal
-                  className="flex gap-4 rounded-2xl border border-white/10 bg-[var(--card)] p-5"
-                >
-                  <span
-                    data-motion="step"
-                    className="text-3xl font-bold text-teal-300 drop-shadow-[0_0_22px_rgba(45,212,191,0.55)]"
-                  >
-                    {item.step}
+            <h1>
+              <span className="l"><span>I buy the</span></span>{" "}
+              <span className="l"><span>cust<span className="eye" data-eye>o<i className="pupil" /></span>mers</span></span>{" "}
+              <span className="l"><span>your ads miss</span></span>
+            </h1>
+            <div className="hero-foot">
+              <p>I run Meta and Google Ads for US brands that want more online orders and qualified bookings.</p>
+              <BookLink />
+              <div className="hero-side">
+                <a href="#testimonials" className="trust">
+                  <span>
+                    {testimonials.map((person) => (
+                      <Image key={person.id} src={person.image} width={128} height={128} alt="" />
+                    ))}
                   </span>
-                  <div>
-                    <h3 className="font-semibold text-white">{item.name}</h3>
-                    <p className="mt-1 text-sm leading-relaxed text-zinc-400">
-                      {item.detail}
-                    </p>
-                  </div>
-                </li>
-              ))}
-            </ol>
-            <p className="mt-8 text-sm text-zinc-500">
-              <Link href="/systems" className="text-teal-300 hover:text-teal-200">
-                Read the full path
-              </Link>
-              , step by step, including what AI cannot do for you.
-            </p>
-          </div>
-        </section>
-        <ContactMe />
-
-        <FeaturedPortfolio
-          sectionId="proof"
-          heading={foundationProof}
-          studies={foundationStudies.slice(0, 6)}
-          columns={3}
-          slideshow
-          fullPortfolioHref={siteConfig.links.portfolio}
-        />
-        <ReachOut />
-        <ContactMe />
-
-        <ProblemSelector />
-
-        <section
-          id="about"
-          className="scroll-mt-28 border-t border-white/[0.08] py-24 sm:py-28"
-        >
-          <div className="page-shell grid items-center gap-10 lg:grid-cols-[280px_1fr]">
-            <div
-              data-motion="media"
-              className="relative mx-auto aspect-[4/5] w-full max-w-[280px] overflow-hidden rounded-[1.75rem] border border-white/10"
-            >
-              <Image
-                src="/asmat-portrait.jpg"
-                alt="Asmat, performance marketer and media buyer for DTC brands and lead gen businesses"
-                fill
-                className="object-cover object-[center_18%]"
-                sizes="280px"
-              />
-            </div>
-            <div>
-              <p className="text-xs font-medium tracking-widest text-teal-400/90 uppercase">
-                About
-              </p>
-              <h2 data-split className="mt-3 text-3xl font-bold tracking-tight text-white sm:text-4xl">
-                I build the system around your ads.
-              </h2>
-              <div data-reveal className="mt-5 space-y-4 text-base leading-relaxed text-zinc-400">
-                <p>
-                  I have spent 7+ years inside Meta, Google, TikTok, and
-                  LinkedIn ad accounts. $20M+ managed. Four of those years were
-                  inside an agency, running 30+ client accounts at a time.
-                </p>
-                <p>
-                  Most of my best numbers come from e-commerce. Women&apos;s apparel,
-                  skincare, beauty, jewelry, and other DTC brands. I also run
-                  lead gen for B2B and B2C companies where the goal is a
-                  qualified call, not a cheap form fill.
-                </p>
-                <p>
-                  I am not just the person who runs the ads. I look at the
-                  creative, the offer, the page, the tracking, and the
-                  follow-up. That is where most of the money is lost.
-                </p>
+                  <strong>Trusted by founders and agencies</strong>
+                  <em>Read their reviews <Arrow /></em>
+                </a>
+                <span className="hint">(Scroll to look closer)</span>
               </div>
-              <Link
-                href="/who-i-help"
-                className="mt-6 inline-flex text-sm font-semibold text-teal-300 hover:text-teal-200"
-              >
-                Who this is for
-              </Link>
             </div>
           </div>
-        </section>
-        <ContactMe />
-
-        <div id="insights">
-          <BlogInsights
-            count={2}
-            whatsappHref={demoWhatsapp}
-            copy={{
-              label: "Insights",
-              title: "Notes on ads that actually sell",
-              description:
-                "Why ads stall after the click, why creative matters more than targeting now, and how one person can own ads, funnel, and follow-up.",
-              hireLead: "Want to talk about your brand?",
-              hireCta: "Book a 15-min call",
-            }}
-          />
+          <div className="iris" aria-hidden="true" />
         </div>
+      </section>
 
-        <AnswerHub />
-        <Faq
-          heading={{
-            label: "FAQ",
-            title: "Questions before you book",
-            description:
-              "Who I work with, what I do, and how a first call works.",
-          }}
-          items={foundationFaqs.filter(
-            (item) => !("featured" in item && item.featured),
-          )}
-        />
-        <ContactMe />
+      <section id="results" className="work inv" style={vars({ "--n": flight.length })}>
+        <div className="pin">
+          <div className="work-head">
+            <span>(Case studies)</span>
+            <span className="count"><b>01</b> / {String(flight.length).padStart(2, "0")}</span>
+            <Link href="/portfolio">All {allCases.length} case studies <Arrow /></Link>
+          </div>
+          <h2 className="ghost">Before me,<br />and after</h2>
+          <div className="cam">
+            <div className="track">
+              {flight.map((study, i) => {
+                const { tone, photo, from, to, win } = journeys[study.slug];
+                const Before = from[1].startsWith("spent") ? "b" : "s";
+                return (
+                  <Link
+                    key={study.slug}
+                    className="plane"
+                    href={`/case-studies/${study.slug}`}
+                    style={vars({ "--i": i, "--x": offsets[i][0], "--y": offsets[i][1] })}
+                    data-tilt
+                    data-cursor="View"
+                  >
+                    <span className="poster" style={vars({ "--tone": tone })}>
+                      <span className="poster-top">
+                        <span>{study.platform}</span>
+                        <span>{study.niche.split(" · ")[0]}</span>
+                      </span>
+                      {win && <span className="poster-win">{win}</span>}
+                      {photo && <Image className="poster-photo" src={photo.src} width={photo.width} height={photo.height} sizes="240px" alt="" />}
+                      <span className="poster-fig">
+                        <span className="poster-from"><Before>{from[0]}</Before> {from[1]}</span>
+                        <strong>{to[0]}</strong>
+                        <em>{to[1]}</em>
+                      </span>
+                    </span>
+                    <span className="plane-cap">
+                      <b>{shortName(study.client)}</b>
+                      <i>Read case study <Arrow /></i>
+                    </span>
+                  </Link>
+                );
+              })}
+            </div>
+          </div>
+          <div className="iris iris-out" aria-hidden="true" />
+        </div>
+      </section>
 
-        <CtaBanner
-          copy={{
-            title: "Tell me about your brand and what you sell.",
-            description:
-              "Book a 15-minute call. We will look at your ads, your store or landing page, your tracking, and what happens after someone clicks.",
-            primary: "Book a 15-min call",
-            secondary: "Hire on Upwork",
-          }}
-        />
+      <section className="say" data-trail={creativeWork.slice(0, 10).map(({ src }) => src).join(",")}>
+        <div className="trail" aria-hidden="true" />
+        <p className="note">(What I do)<em>(Move your pointer)</em></p>
+        <Fill className="sentence">I start with the sale and work backward to the ad. Media buying, creative, landing pages and tracking, run by one person.</Fill>
+        <ul className="facts">
+          {stats.map(([number, label]) => (
+            <li key={label}><b>{number}</b><span>{label}</span></li>
+          ))}
+        </ul>
+        <a className="rated rv" href={siteConfig.links.upwork}>
+          <strong>Top Rated Plus</strong>
+          <span><b>On Upwork <Arrow /></b>1,800+ hours completed, $200,000+ earned</span>
+        </a>
+      </section>
 
-        <BookSection
-          copy={{
-            label: "Book a strategy call",
-            title: "Fifteen minutes on the problem",
-            description:
-              "Pick a time. Bring your ad account, your store or landing page link, and the one thing you want to fix first.",
-          }}
-        />
+      <section className="wall">
+        <Head lines={["Some of the", "ads I’ve made"]}>
+          Static ads and creator videos for stores and service businesses. Point at a video to play it.
+        </Head>
+        <AdWall />
+        <div className="wall-foot">
+          <p className="note">({creativeWork.length} static ads · {ugcVideos.length} creator videos)</p>
+          <Link className="text-link" href="/portfolio#creative">See all the ads <Arrow /></Link>
+        </div>
+      </section>
 
-        <Contact
-          channels={demoChannels}
-          showShortcuts={false}
-          copy={{
-            label: "Contact",
-            title: "Message me or book the call",
-            description:
-              "WhatsApp, Upwork, email, or LinkedIn. The US WhatsApp number is +1 667 788 2088.",
-            bookTitle: "Book on the calendar",
-            bookDescription: "Pick a time for a strategy call",
-          }}
-        />
-      </main>
-      <Footer blurb={footerBlurb} />
-      <StickyMobileCta label="Book a call" whatsappHref={demoWhatsapp} />
-      <ScrollToTop />
-    </>
+      <section id="services" className="svc">
+        <Head lines={["One person", "from ad to order"]}>
+          The person on your call is the person in your ad account.{" "}
+          <Link href="/systems">How I work</Link>
+        </Head>
+        <ul id="capabilities" className="svc-list">
+          {services.map(([num, name, text, href, picture]) => (
+            <li key={name}>
+              <Link className="svc-row" href={href} data-peek={picture}>
+                <span className="index">({num})</span>
+                <span className="svc-t">{name}</span>
+                <span className="svc-x">{text}</span>
+                <Arrow />
+              </Link>
+            </li>
+          ))}
+        </ul>
+        <div className="peek" aria-hidden="true" />
+      </section>
+
+      <CampaignStory />
+
+      <section className="method inv" style={vars({ "--n": acts.length + 1 })}>
+        <div className="pin">
+          <div className="work-head">
+            <span>(Start with the sale)</span>
+            <span className="bar"><i /></span>
+            <Link href="/systems">The full method <Arrow /></Link>
+          </div>
+          <h2 className="method-h">How I work</h2>
+          <div className="slide">
+            {acts.map(([num, title, copy]) => (
+              <article key={num} className="act">
+                <span className="act-n" aria-hidden="true">{num}</span>
+                <div className="act-in">
+                  <h3>{title}</h3>
+                  <p>{copy}</p>
+                </div>
+              </article>
+            ))}
+            <article className="act act-end">
+              <div className="act-in">
+                <p className="note">(Every week)</p>
+                <h3>Review and reinvest.</h3>
+                <p>I review which ads led to purchases and appointments. Then we decide what to pause, what to test and where another dollar could pay off.</p>
+                <BookLink />
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section className="lesson">
+        <p className="note">(What the dashboard leaves out)</p>
+        <Fill className="sentence">A cheap lead can be an expensive way to get a customer.</Fill>
+      </section>
+      <Turnarounds />
+
+      <section id="testimonials" className="proof">
+        <Head lines={["In their", "words"]}>
+          Founders and agency owners I’ve worked with. Each name links to their LinkedIn profile.
+        </Head>
+        <div className="quotes">
+          {testimonials.map((person) => (
+            <figure key={person.id}>
+              <blockquote>“{person.quote}”</blockquote>
+              <figcaption>
+                <a href={person.linkedin}>
+                  <Image src={person.image} width={144} height={144} alt="" />
+                  <span><strong>{person.name} <Arrow /></strong><small>{person.role}</small></span>
+                </a>
+              </figcaption>
+            </figure>
+          ))}
+        </div>
+        <div className="strip mq">
+          {[false, true].map((copy) => (
+            <ul key={String(copy)} className="mq-track" aria-hidden={copy || undefined}>
+              {brands.map((brand) => <li key={brand}>{brand}</li>)}
+            </ul>
+          ))}
+        </div>
+        <p className="note strip-note">(Brands I’ve run ads or made creative for)</p>
+      </section>
+
+      <section id="about" className="bio">
+        <Head lines={["You talk to", "the person", "running your ads"]} />
+        <div className="bio-grid">
+          <div className="bio-values">
+            <p className="note">(My vision)</p>
+            <p className="bio-vision">Every brand I work with should know what a new customer costs and which ad brought them in.</p>
+            <p className="note">(What I value)</p>
+            <dl>
+              {values.map(([name, text]) => (
+                <div key={name}><dt>{name}</dt><dd>{text}</dd></div>
+              ))}
+            </dl>
+          </div>
+          <div className="bio-side">
+            <div className="bio-photo">
+              <Image src="/asmat-portrait.jpg" width={858} height={1024} sizes="(max-width: 899px) 60vw, 300px" alt="Asmat Ullah" />
+            </div>
+            <div className="bio-copy">
+              <p id="direct-answer">I’m Asmat Ullah, an independent media buyer and performance marketer. I work remotely with US brands, mostly Shopify stores in apparel, beauty and jewelry, and service businesses that rely on booked calls.</p>
+              <p>I spent four years at an agency helping manage 30+ client accounts at a time. That’s where I learned to ask what happened after the lead came in.</p>
+              <p>I use AI to sort customer feedback and draft creative variations. I choose what to test and where to spend based on your margins, orders and sales conversations.</p>
+              <BookLink>Talk to me</BookLink>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section className="posts">
+        <Head lines={["Insights"]}>
+          Notes on hiring a media buyer, tracking and creative testing.{" "}
+          <Link href="/blogs">All articles</Link>
+        </Head>
+        <div className="rows">
+          {posts.map((post) => (
+            <Link key={post.slug} href={`/blogs/${post.slug}`}>
+              <time dateTime={post.publishedAt}>{formatBlogDate(post.publishedAt)}</time>
+              <span className="t">{post.title}</span>
+              <span className="note">{post.category} · {post.readingMinutes} min</span>
+              <Arrow />
+            </Link>
+          ))}
+        </div>
+      </section>
+
+      <section id="answers" className="faq">
+        <Head lines={["Before", "you book"]}>
+          Short answers to what founders ask first.{" "}
+          <Link href="/blogs/hire-ai-performance-marketer-2027">2027 guide to hiring a media buyer</Link>
+        </Head>
+        <Questions items={buyerQuestions} />
+      </section>
+    </Studio>
   );
 }

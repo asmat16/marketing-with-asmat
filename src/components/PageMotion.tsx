@@ -1,6 +1,5 @@
 "use client";
 
-import { useEffect, useState } from "react";
 import { usePathname } from "next/navigation";
 import gsap from "gsap";
 import { useGSAP } from "@gsap/react";
@@ -11,16 +10,9 @@ gsap.registerPlugin(useGSAP, ScrollTrigger, SplitText);
 
 export function PageMotion() {
   const pathname = usePathname();
-  const [ready, setReady] = useState(false);
-
-  useEffect(() => {
-    setReady(true);
-  }, []);
 
   useGSAP(
     () => {
-      if (!ready) return;
-
       const mm = gsap.matchMedia();
 
       mm.add("(prefers-reduced-motion: no-preference)", () => {
@@ -117,12 +109,13 @@ export function PageMotion() {
           });
         });
 
-        requestAnimationFrame(() => ScrollTrigger.refresh());
+        const frame = requestAnimationFrame(() => ScrollTrigger.refresh());
+        return () => cancelAnimationFrame(frame);
       });
 
       return () => mm.revert();
     },
-    { dependencies: [pathname, ready], revertOnUpdate: true },
+    { dependencies: [pathname], revertOnUpdate: true },
   );
 
   return null;

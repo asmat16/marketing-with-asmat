@@ -13,20 +13,13 @@ export default function Icon() {
           display: "flex",
           alignItems: "center",
           justifyContent: "center",
-          background: "#14141f",
+          background: "#111210",
           borderRadius: 8,
         }}
       >
-        <span
-          style={{
-            color: "#2dd4bf",
-            fontSize: 20,
-            fontWeight: 700,
-            fontFamily: "system-ui, sans-serif",
-          }}
-        >
-          A
-        </span>
+        <svg width="26" height="22" viewBox="0 0 40 34" fill="#eaeae7">
+          <path d="M0 33 15 1h10L10 33H0ZM17.3 28 26.8 7.8 39 33H28.3l-2.2-5Z" />
+        </svg>
       </div>
     ),
     { ...size },

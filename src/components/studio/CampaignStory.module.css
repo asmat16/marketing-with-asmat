@@ -1,0 +1,115 @@
+.story { background: var(--paper); color: var(--ink); border-top: 1px solid var(--rule); }
+
+.stage { padding-block: 80px; }
+
+.layout {
+  display: flex;
+  flex-direction: column;
+  gap: 26px;
+  align-items: start;
+}
+
+.top {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 6%;
+  align-items: end;
+  width: 100%;
+}
+
+.story .top h2 { margin-top: 14px; max-width: 12em; font-size: clamp(30px, 4.4vw, 76px); font-weight: 600; line-height: .9; letter-spacing: -.05em; text-transform: uppercase; }
+
+.steps { margin-top: 20px; max-width: 36em; font-size: clamp(16px, 1.35vw, 21px); line-height: 1.4; color: var(--soft); }
+
+.totals { display: grid; gap: 18px; justify-items: end; text-align: right; }
+.totals dt { font: 500 13px/1.3 var(--mono); text-transform: uppercase; color: var(--soft); }
+.totals dd { margin-top: 4px; font-weight: 600; font-size: clamp(40px, 6vw, 104px); line-height: .92; letter-spacing: -.055em; font-variant-numeric: tabular-nums; }
+.totals div + div dd { font-size: clamp(30px, 3.4vw, 58px); }
+.swap { display: grid; overflow: hidden; }
+.swap span { grid-area: 1 / 1; }
+
+.chart { position: relative; width: 100%; height: 400px; }
+.chart ol { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 1.4%; height: 100%; }
+/* Label, bar, label. The bar gets a share of the space the two labels leave. */
+.chart li { --foot: 58px; position: relative; display: flex; flex-direction: column; justify-content: flex-end; height: 100%; padding-bottom: var(--foot); }
+.chart li i {
+  flex: none;
+  height: calc((100% - 52px) * var(--share));
+  min-height: 3px;
+  background: var(--ink);
+  transform-origin: bottom;
+  transform: scaleY(var(--grow, 1));
+}
+.value { padding-bottom: 8px; }
+.value strong { display: block; font-size: clamp(17px, 1.9vw, 32px); font-weight: 600; line-height: 1; letter-spacing: -.04em; font-variant-numeric: tabular-nums; }
+.value span, .cost { font: 500 clamp(11px, .85vw, 13px)/1.35 var(--mono); }
+.value span { color: var(--soft); }
+.cost { position: absolute; inset: auto 0 0; height: var(--foot); padding-top: 9px; border-top: 1px solid var(--ink); }
+.cost b { display: block; font-weight: 500; color: var(--soft); }
+.cost em { font-style: normal; }
+.cost span { font-size: clamp(12px, 1vw, 15px); }
+.cost small { font-size: clamp(11px, .85vw, 13px); }
+
+.ads {
+  position: absolute;
+  inset: 0 0 0 auto;
+  width: 56%;
+  display: flex;
+  justify-content: flex-end;
+  gap: 2.5%;
+  overflow: hidden;
+  align-items: end;
+}
+.ads div { position: relative; flex: 0 1 48.75%; aspect-ratio: 4 / 5; max-height: 100%; overflow: hidden; border-radius: 8px; }
+.ads img { object-fit: cover; }
+
+@media (prefers-reduced-motion: reduce) {
+  .steps { display: grid; gap: 10px; }
+  .swap [data-before] { display: none; }
+  .ads { position: static; width: 100%; margin-top: 24px; justify-content: flex-start; }
+  .ads div { max-width: 300px; }
+  .chart { height: auto; }
+  .chart ol { height: 380px; }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .story { height: 380vh; }
+  .stage { position: sticky; top: 0; height: 100svh; padding-block: 92px 28px; overflow: clip; }
+  .layout { height: 100%; }
+  .steps { display: grid; }
+  .steps p { grid-area: 1 / 1; }
+  .steps p + p { opacity: 0; }
+  .chart { flex: 1; height: auto; min-height: 0; }
+  .cost em { opacity: 0; }
+}
+
+/* Phones: the same bars, lying down. */
+@media (max-width: 899px) {
+  .stage { padding-block: 76px 16px; }
+  .layout { gap: 14px; }
+  .top { grid-template-columns: 1fr; gap: 14px; }
+  .story .top h2 { margin-top: 8px; font-size: clamp(26px, 7.6vw, 48px); }
+  .steps { margin-top: 10px; font-size: 15px; }
+  .totals { grid-template-columns: auto auto; justify-content: space-between; justify-items: start; align-items: end; text-align: left; }
+  .totals dt { font-size: 11px; }
+  .totals dd, .totals div + div dd { font-size: min(9vw, 44px); }
+  .chart { min-height: 200px; }
+  .chart ol { grid-template-columns: 1fr; grid-auto-rows: minmax(0, 1fr); gap: 4px; }
+  .chart li {
+    display: grid;
+    grid-template: "value cost" auto "bar bar" minmax(3px, 1fr) / 1fr auto;
+    align-items: baseline;
+    gap: 3px 10px;
+    height: auto;
+    padding: 0;
+  }
+  .chart li i { grid-area: bar; align-self: stretch; width: calc(100% * var(--share)); height: auto; max-height: 14px; min-height: 0; transform-origin: left; transform: scaleX(var(--grow, 1)); }
+  .value { display: flex; align-items: baseline; gap: 6px; padding: 0; }
+  .value strong { font-size: 16px; }
+  .value span, .cost small { font-size: 10px; letter-spacing: -.03em; }
+  .cost { position: static; height: auto; padding: 0; border: 0; }
+  .cost b { display: none; }
+  .cost span { font-size: 12px; }
+  .ads { inset: auto 0 0; width: 100%; height: 54%; justify-content: center; }
+  .ads div { flex: 0 1 49%; }
+}

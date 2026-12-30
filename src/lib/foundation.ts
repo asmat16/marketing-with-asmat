@@ -26,8 +26,8 @@ export const foundationHero = {
 
 export const foundationStats = [
   { value: "$20M+", label: "Ad spend managed" },
-  { value: "7+", label: "Years in market" },
-  { value: "$40M+", label: "Revenue generated" },
+  { value: "8+", label: "Years in market" },
+  { value: "$100M", label: "Revenue generated" },
   { value: "Top Rated", label: "Plus on Upwork" },
 ] as const;
 
@@ -321,7 +321,7 @@ export const audiences = [
 export const foundationFaqs = [
   {
     q: "Who is Asmat?",
-    a: "Asmat is a performance marketer for United States DTC brands and lead gen businesses. He runs Meta Ads, Google Ads, creative, funnels, tracking, and CRM follow-up. 7+ years. $20M+ in ad spend managed. Top Rated Plus on Upwork.",
+    a: "Asmat is a performance marketer for United States DTC brands and lead gen businesses. He runs Meta Ads, Google Ads, creative, funnels, tracking, and CRM follow-up. 8+ years. $20M+ in ad spend managed. Top Rated Plus on Upwork.",
     featured: true,
   },
   {

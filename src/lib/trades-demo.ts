@@ -16,7 +16,7 @@ export const tradesPreview = {
 
 export const tradesStats = [
   { value: "$20M+", label: "Ad spend managed" },
-  { value: "7+", label: "Years in paid media" },
+  { value: "8+", label: "Years in paid media" },
   { value: "Top Rated", label: "Plus on Upwork" },
   { value: "USA", label: "Clients only" },
 ] as const;
@@ -234,7 +234,7 @@ What I do:
 
 I do not take med spas, aesthetics, clinics, e-commerce, or real estate.
 
-7+ years in paid media. $20M+ in ad spend managed. Meta and Google certified. Top Rated Plus on Upwork. Based in Pakistan, working with companies in the United States.
+8+ years in paid media. $20M+ in ad spend managed. Meta and Google certified. Top Rated Plus on Upwork. Based in Pakistan, working with companies in the United States.
 
 The usual start is one or two ad platforms, with at least $3,000 a month in ad spend. The listing, the funnel, and GoHighLevel are added when the phone or the follow-up is the leak.
 
@@ -261,7 +261,7 @@ How an engagement usually starts: one or two ad platforms (Google and Meta), wee
 
 You own the ad accounts and the CRM. Ad spend is paid to the platforms.
 
-7+ years. $20M+ ad spend managed. Top Rated Plus. Meta and Google certified. Based in Pakistan, clients in the United States.
+8+ years. $20M+ ad spend managed. Top Rated Plus. Meta and Google certified. Based in Pakistan, clients in the United States.
 
 Start with a short call and the service area, the offer, and how a lead becomes a job today.`,
   skills: [

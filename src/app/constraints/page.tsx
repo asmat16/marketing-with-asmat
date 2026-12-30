@@ -1,74 +1,40 @@
-import type { Metadata } from "next";
 import Link from "next/link";
-import { Footer } from "@/components/Footer";
-import { Header } from "@/components/Header";
-import { ScrollToTop } from "@/components/ScrollToTop";
-import { StickyMobileCta } from "@/components/StickyMobileCta";
-import { TestimonialTicker } from "@/components/TestimonialTicker";
-import { ReachOut } from "@/components/foundation/ReachOut";
-import { demoWhatsapp } from "@/lib/demo-content";
-import { footerBlurb, foundationNav, problems } from "@/lib/foundation";
+import { Arrow, Intro, Studio } from "@/components/studio/Studio";
 import { pageMeta } from "@/lib/site";
 
-export const metadata: Metadata = pageMeta({
-  title: "What Is Holding Your Growth Back",
-  description:
-    "Common problems behind weak ad results: not enough creatives, a leaky store or landing page, bad tracking, no follow-up, and a weak offer.",
+export const metadata = pageMeta({
+  title: "Why Your Paid Ads Aren’t Converting",
+  description: "Diagnose common advertising problems across creative, landing pages, conversion tracking and follow-up before increasing your ad budget.",
   path: "/constraints",
 });
 
+const checks = [
+  ["leads", "Plenty of leads, few bookings", "Compare the cost of a booked call by campaign. A $30 lead that books half the time costs less per appointment than a $10 lead that books one time in ten."],
+  ["ads", "Costs rise as you scale", "Break out new and returning customers. A campaign that repeatedly reaches existing buyers can make it look cheaper to acquire new customers than it is."],
+  ["creatives", "Your best ad is fading", "Compare frequency, click rate and purchases over the same period. If the same people see the ad more often but click less, test a different reason to buy."],
+  ["funnel", "Clicks without orders", "Open the ad on a phone and try to buy. Check whether the product, price and promotion match what the ad promised, then look for unexpected shipping fees or checkout friction."],
+  ["tracking", "Reports disagree", "Check event duplication, attribution windows, time zones and refunds. Compare order IDs with store records before adding up revenue from two ad platforms."],
+  ["crm", "Leads go quiet", "Review the time between enquiry and first response. Try a confirmation with a booking link while the customer still has the offer in mind."],
+  ["offer", "Shoppers hesitate", "Read the questions people ask immediately before purchasing. Test one improvement, like a clearer returns policy, before offering a discount."],
+  ["complete", "It’s unclear where to start", "Take the last month of spend and work backwards from paid orders or signed jobs. Find the biggest drop between steps and test one change there first."],
+];
+
 export default function ConstraintsPage() {
   return (
-    <>
-      <TestimonialTicker />
-      <Header home="/" ctaLabel="Book a call" navItems={foundationNav} />
-      <main className="min-h-screen bg-[var(--background)] pt-36 pb-20 md:pb-0">
-        <div className="page-shell">
-          <p className="text-xs font-medium tracking-widest text-teal-400/90 uppercase">
-            Start here
-          </p>
-          <h1 className="mt-3 max-w-3xl text-4xl font-bold tracking-tight text-white sm:text-5xl">
-            What is the current problem in your system?
-          </h1>
-          <p className="mt-5 max-w-2xl text-lg leading-relaxed text-zinc-400">
-            A plain look at each problem. I can cover this desk so you do not
-            need four or five people.
-          </p>
-
-          <div className="mt-12 space-y-5">
-            {problems.map((item) => (
-              <article
-                key={item.id}
-                id={item.id}
-                className="scroll-mt-32 rounded-2xl border border-white/10 bg-[var(--card)] p-6 sm:p-8"
-              >
-                <h2 className="text-2xl font-semibold text-white">{item.label}</h2>
-                <p className="mt-3 max-w-3xl text-base leading-relaxed text-zinc-300">
-                  {item.answer}
-                </p>
-                <p className="mt-3 max-w-3xl text-base leading-relaxed text-zinc-400">
-                  {item.more}
-                </p>
-              </article>
-            ))}
-          </div>
-
-          <p className="mt-10">
-            <Link
-              href="/#diagnose"
-              className="text-sm font-semibold text-teal-300 hover:text-teal-200"
-            >
-              Back to the problems on the homepage
-            </Link>
-          </p>
+    <Studio>
+      <div className="wrap guide">
+        <Intro label="Ad diagnostics" description="Find the symptom you recognize. Here’s the first check I’d run before changing your budget.">
+          Where are buyers <em>dropping off?</em>
+        </Intro>
+        <div className="lines">
+          {checks.map(([id, title, check]) => (
+            <section key={id} id={id} className="split">
+              <h2>{title}</h2><p>{check}</p>
+            </section>
+          ))}
         </div>
-        <div className="mt-10">
-          <ReachOut />
-        </div>
-      </main>
-      <Footer blurb={footerBlurb} />
-      <StickyMobileCta label="Book a call" whatsappHref={demoWhatsapp} />
-      <ScrollToTop />
-    </>
+        <Link className="text-link" href="/systems">How I work <Arrow /></Link>
+      </div>
+    </Studio>
   );
 }

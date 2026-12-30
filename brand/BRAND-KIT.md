@@ -1,3 +1,5 @@
+> **Replaced in December 2026.** Use `Marketing with Asmat Brand Guidelines.pdf` and the files in `brand/logo/`. The teal kit below is the old version.
+
 # Marketing with ASMAT — Brand Kit
 
 Dark, minimal, premium. Aligned with [marketingwithasmat.pro](https://www.marketingwithasmat.pro) and your site CSS (`src/app/globals.css`).

@@ -169,9 +169,9 @@ export const featuredCases: CaseStudy[] = [
       { value: "4.1X", label: "Revenue ROAS" },
     ],
     image: {
-      src: "/portfolio/case-studies/wojo-airbnb-education.png",
+      src: "/portfolio/case-studies/wojo-education-account.png",
       width: 1024,
-      height: 487,
+      height: 400,
       alt: "Meta Ads Manager ad sets with Hyros overlay, Aug 4 to Sep 2 2026: 1,159 leads, 419 calls, 28 sales, $150,136 revenue, $36,371 ad spend",
     },
     screenshotNote:
@@ -271,9 +271,9 @@ export const featuredCases: CaseStudy[] = [
       { value: "15.27%", label: "Conversion rate" },
     ],
     image: {
-      src: "/portfolio/case-studies/keto-google-search.png",
+      src: "/portfolio/case-studies/keto-search-account.png",
       width: 1024,
-      height: 498,
+      height: 452,
       alt: "Google Ads search keywords: 37,866 clicks, 5,781 conversions, CA$633,430 conversion value, 29.87 value per cost",
     },
     screenshotNote:
@@ -316,9 +316,9 @@ export const featuredCases: CaseStudy[] = [
       { value: "6.24%", label: "Click-through rate" },
     ],
     image: {
-      src: "/portfolio/case-studies/google-training-conversions.png",
+      src: "/portfolio/case-studies/training-search-account.png",
       width: 1024,
-      height: 543,
+      height: 451,
       alt: "Google Ads campaigns, Mar 2018 to Mar 2019: 35,238 clicks, 4,269 conversions, 12.59% conversion rate",
     },
     screenshotNote:
@@ -361,9 +361,9 @@ export const moreCases: CaseStudy[] = [
       { value: "$26.48", label: "Cost per purchase" },
     ],
     image: {
-      src: "/portfolio/case-studies/skincare-701.jpg",
+      src: "/portfolio/case-studies/skincare-account.jpg",
       width: 1024,
-      height: 392,
+      height: 358,
       alt: "Skincare brand Meta ads, Mar to May 2026: $11,490 spent, 434 purchases, $80,539 value, 7.01 ROAS",
     },
     screenshotNote:
@@ -401,9 +401,9 @@ export const moreCases: CaseStudy[] = [
       { value: "$8.63", label: "Cost per purchase" },
     ],
     image: {
-      src: "/portfolio/case-studies/beauty-catalog-2015.jpg",
+      src: "/portfolio/case-studies/beauty-account.jpg",
       width: 1024,
-      height: 430,
+      height: 346,
       alt: "Beauty brand Meta campaigns, Jun to Jul 2026: $3,502 spent, $70,582 purchase value, 20.15 ROAS",
     },
     screenshotNote:

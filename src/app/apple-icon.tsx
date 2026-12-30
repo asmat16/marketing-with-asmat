@@ -13,20 +13,13 @@ export default function AppleIcon() {
           display: "flex",
           alignItems: "center",
           justifyContent: "center",
-          background: "linear-gradient(135deg, #14141f 0%, #232334 100%)",
+          background: "#111210",
           borderRadius: 36,
         }}
       >
-        <span
-          style={{
-            color: "#2dd4bf",
-            fontSize: 96,
-            fontWeight: 700,
-            fontFamily: "system-ui, sans-serif",
-          }}
-        >
-          A
-        </span>
+        <svg width="136" height="116" viewBox="0 0 40 34" fill="#eaeae7">
+          <path d="M0 33 15 1h10L10 33H0ZM17.3 28 26.8 7.8 39 33H28.3l-2.2-5Z" />
+        </svg>
       </div>
     ),
     { ...size },

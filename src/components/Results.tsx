@@ -6,7 +6,7 @@ const liveHeading = {
   label: "Results",
   title: "Experience backed by measurable outcomes",
   description:
-    "7+ years managing Meta and Google ads for DTC brands and lead gen businesses, with a focus on sales, ROAS, and lead quality.",
+    "8+ years managing Meta and Google ads for DTC brands and lead gen businesses, with a focus on sales, ROAS, and lead quality.",
 };
 
 const liveCredentialsBlurb =

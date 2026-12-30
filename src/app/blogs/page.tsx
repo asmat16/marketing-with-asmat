@@ -1,45 +1,23 @@
-import type { Metadata } from "next";
-import { BlogCard } from "@/components/blog/BlogCard";
-import { Footer } from "@/components/Footer";
-import { Header } from "@/components/Header";
-import { StickyMobileCta } from "@/components/StickyMobileCta";
-import { TestimonialTicker } from "@/components/TestimonialTicker";
+import Link from "next/link";
+import { Arrow, Intro, Studio } from "@/components/studio/Studio";
 import { blogPosts } from "@/lib/blog";
-import { footerBlurb } from "@/lib/foundation";
 import { pageMeta, siteConfig } from "@/lib/site";
 
-const title = "Guides on paid ads, creative, and funnels";
-const description =
-  "Plain guides on Meta Ads, Google Ads, creative, tracking, and follow-up.";
-const listedPosts = blogPosts.filter((post) => !post.noindex);
+const title = "Guides on Paid Ads, Creative and Customer Acquisition";
+const description = "Practical guides for founders deciding who to hire, what to test and how to tell whether paid ads are working.";
+const posts = blogPosts.filter((post) => !post.noindex);
 
-export const metadata: Metadata = {
-  ...pageMeta({
-    title: "Guides on Paid Ads, Creative, and Funnels",
-    description,
-    path: "/blogs",
-  }),
-  authors: [{ name: "Asmat", url: siteConfig.url }],
-  robots: {
-    index: true,
-    follow: true,
-  },
-};
+export const metadata = pageMeta({ title, description, path: "/blogs" });
 
 export default function BlogsPage() {
-  const collectionLd = {
+  const collection = {
     "@context": "https://schema.org",
     "@type": "Blog",
     name: title,
     description,
     url: `${siteConfig.url}/blogs`,
-    inLanguage: "en-US",
-    publisher: {
-      "@type": "Organization",
-      name: siteConfig.name,
-      url: siteConfig.url,
-    },
-    blogPost: listedPosts.map((post) => ({
+    author: { "@type": "Person", "@id": `${siteConfig.url}/#asmat`, name: "Asmat Ullah" },
+    blogPost: posts.map((post) => ({
       "@type": "BlogPosting",
       headline: post.title,
       url: `${siteConfig.url}/blogs/${post.slug}`,
@@ -47,38 +25,23 @@ export default function BlogsPage() {
       image: `${siteConfig.url}${post.cover}`,
     })),
   };
-
   return (
-    <>
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(collectionLd) }}
-      />
-      <TestimonialTicker />
-      <Header />
-      <main className="min-h-screen bg-[var(--background)] pt-28 pb-24">
-        <div className="page-shell">
-          <p className="text-xs font-medium tracking-widest text-teal-400/90 uppercase">
-            Blog
-          </p>
-          <h1
-            data-split
-            className="mt-3 max-w-3xl text-3xl font-bold tracking-tight text-white sm:text-5xl"
-          >
-            {title}
-          </h1>
-          <p className="mt-4 max-w-2xl text-lg leading-relaxed text-zinc-400">
-            {description}
-          </p>
-          <div className="mt-12 grid gap-6 sm:grid-cols-2">
-            {listedPosts.map((post) => (
-              <BlogCard key={post.slug} post={post} />
-            ))}
-          </div>
+    <Studio>
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(collection) }} />
+      <div className="wrap">
+        <Intro label="Insights" description={description}>
+          Notes from the <em>ad account.</em>
+        </Intro>
+        <div className="directory">
+          {posts.map((post) => (
+            <Link key={post.slug} href={`/blogs/${post.slug}`}>
+              <span>{post.category}<small>{post.readingMinutes} min read</small></span>
+              <h2>{post.title}</h2>
+              <Arrow />
+            </Link>
+          ))}
         </div>
-      </main>
-      <Footer blurb={footerBlurb} />
-      <StickyMobileCta />
-    </>
+      </div>
+    </Studio>
   );
 }

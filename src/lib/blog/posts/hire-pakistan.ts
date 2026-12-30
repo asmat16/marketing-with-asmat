@@ -126,9 +126,9 @@ Ask for [cost per booked appointment](/blogs/cost-per-lead-vs-booked-appointment
 | Outcome | Result |
 | --- | --- |
 | Ad spend managed | $20M+ |
-| Revenue generated | $40M+ |
+| Revenue generated | $100M |
 | Average ROAS | 20X+ |
-| Experience | 7+ years, Top Rated Plus |
+| Experience | 8+ years, Top Rated Plus |
 
 If you run HVAC or a clinic in the USA, start with the channel guides: [Google Ads for home services](/blogs/google-ads-hvac-home-service-leads-usa) and [Meta ads for med spas](/blogs/meta-ads-med-spa-book-consults).
 

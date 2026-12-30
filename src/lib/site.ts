@@ -4,7 +4,7 @@ export const siteConfig = {
   name: "Marketing with Asmat",
   url: "https://www.marketingwithasmat.pro",
   description:
-    "Meta Ads and Google Ads for US DTC brands and lead gen. Creative, funnel, tracking, and follow-up. $20M+ managed. Book a 15-minute call.",
+    "Asmat Ullah manages Meta and Google Ads for US DTC brands and service businesses. Explore customer acquisition case studies and book a free 15-minute strategy call.",
   email: "asmat.llh@gmail.com",
   businessEmail: "asmat@marketingwithasmat.pro",
   phone: "+16677882088",
@@ -16,7 +16,7 @@ export const siteConfig = {
     eventUrl: "https://calendly.com/asmat-llh/15",
     eventName: "Free 15-Min Strategy Call",
     embedParams:
-      "hide_gdpr_banner=1&hide_event_type_details=1&background_color=14141f&text_color=fafafa&primary_color=2dd4bf",
+      "hide_event_type_details=1&background_color=ffffff&text_color=111210&primary_color=111210",
   },
   links: {
     calendly: "https://calendly.com/asmat-llh/15",
@@ -43,7 +43,7 @@ export const siteConfig = {
 
 export const heroStats = [
   { value: "$20M+", label: "Ad spend managed" },
-  { value: "7+", label: "Years experience" },
+  { value: "8+", label: "Years experience" },
   { value: "20X+", label: "Avg. ROAS delivered" },
   { value: "Top Rated", label: "Plus on Upwork" },
 ] as const;
@@ -113,7 +113,7 @@ export const resultsHighlights = [
     detail: "From paid ads at 5X return on ad spend",
   },
   {
-    metric: "$40M+",
+    metric: "$100M",
     label: "Revenue generated",
     detail: "Through Meta & Google campaigns managed",
   },
@@ -127,7 +127,7 @@ export const resultsHighlights = [
 export const credentials = [
   "Meta & Google Ads Certified",
   "Upwork Top Rated Plus",
-  "7+ years paid media experience",
+  "8+ years paid media experience",
   "Worked with Adidas & Nike",
   "E-commerce, local, B2B & B2C",
   "Sales & lead generation specialist",
@@ -238,6 +238,7 @@ export function pageMeta({
       siteName: siteConfig.name,
       title: socialTitle,
       description,
+      images: [{ url: "/opengraph-image", width: 1200, height: 630, alt: siteConfig.name }],
     },
     other: {
       "geo.region": "US",
