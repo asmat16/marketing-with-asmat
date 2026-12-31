@@ -3,7 +3,7 @@
 import { useEffect, useRef } from "react";
 import { usePathname } from "next/navigation";
 import Lenis from "lenis";
-import { REDUCED, SCENES, useMedia } from "./device";
+import { FLY, REDUCED, TALL, useMedia } from "./device";
 
 const GAP = 1500;
 const REVEAL =
@@ -22,7 +22,9 @@ export function StudioMotion() {
   const cursor = useRef<HTMLDivElement>(null);
   const pathname = usePathname();
   const calm = useMedia(REDUCED);
-  const scenes = useMedia(SCENES);
+  const tall = useMedia(TALL);
+  const wide = useMedia(FLY);
+  const scenes = !tall ? null : wide ? "fly" : "stack";
 
   useEffect(() => {
     const cur = cursor.current;
@@ -74,10 +76,10 @@ export function StudioMotion() {
       root.classList.toggle("on-dark", flip ?? darks.some(({ top, h }) => top <= y + 36 && y + 36 < top + h));
 
     const html = document.documentElement;
-    if (!scenes) {
+    if (!scenes) delete html.dataset.scenes;
+    if (scenes !== "fly") {
       // Put everything back in the normal page flow.
-      delete html.dataset.scenes;
-      all(".stage, .plane").forEach((el) => ["transform", "opacity", "visibility", "pointer-events"].forEach((name) => el.style.removeProperty(name)));
+      all(".stage, .plane, .hero .iris").forEach((el) => ["transform", "opacity", "visibility", "pointer-events"].forEach((name) => el.style.removeProperty(name)));
     }
     if (calm) {
       delete html.dataset.motion;
@@ -92,7 +94,7 @@ export function StudioMotion() {
     }
 
     html.dataset.motion = "on";
-    if (scenes) html.dataset.scenes = "on";
+    if (scenes) html.dataset.scenes = scenes;
     (window as { __studio?: boolean }).__studio = true;
     const fine = window.matchMedia("(hover: hover) and (pointer: fine)").matches;
 
@@ -109,7 +111,8 @@ export function StudioMotion() {
     const eye = one("[data-eye]");
     const pupil = one(".pupil");
     const irisIn = one(".hero .iris");
-    const work = scenes ? one(".work") : null;
+    const work = scenes === "fly" ? one(".work") : null;
+    const stack = scenes === "stack";
     const track = one(".track");
     const cam = one(".cam");
     const planes = all(".plane");
@@ -126,7 +129,7 @@ export function StudioMotion() {
     const progress = one(".progress");
     let pageH = 0;
     const rules = all("[data-line]").map((el) => ({ el, top: 0, h: 0 }));
-    const M = { heroTop: 0, heroH: 0, pupil: 0, far: 0, workTop: 0, workH: 0, farOut: 0, methodTop: 0, methodH: 0 };
+    const M = { heroTop: 0, heroH: 0, heroRun: 1, heroPin: 0, methodPin: 0, dot: 1, pupil: 0, far: 0, workTop: 0, workH: 0, farOut: 0, methodTop: 0, methodH: 0 };
     const opacity = new WeakMap<HTMLElement, number>();
     let strips: Animation[] = [];
 
@@ -145,6 +148,10 @@ export function StudioMotion() {
       });
       if (hero && heroPin && stage && eye) {
         ({ top: M.heroTop, h: M.heroH } = pageBox(hero));
+        // Measure the pinned box, not the window: a phone's window grows when its address bar slides away.
+        M.heroPin = heroPin.offsetHeight;
+        const next = hero.nextElementSibling;
+        M.heroRun = Math.max(1, (next ? pageBox(next).top : M.heroTop + M.heroH) + (stack ? 150 : 0) - M.heroTop - M.heroPin);
         const em = parseFloat(getComputedStyle(eye).fontSize) || 100;
         const keep = stage.style.transform;
         stage.style.transform = "none";
@@ -156,7 +163,9 @@ export function StudioMotion() {
         const ex = glyph.left + glyph.width / 2 - pin.left;
         const ey = line.top + 0.47 * em - pin.top;
         M.pupil = em * 0.1;
-        M.far = Math.hypot(Math.max(ex, vw - ex), Math.max(ey, vh - ey));
+        M.far = Math.hypot(Math.max(ex, vw - ex), Math.max(ey, M.heroPin - ey));
+        M.dot = (M.far * 1.06) / 3;
+        heroPin.style.setProperty("--dot", `${(M.dot * 2).toFixed(1)}px`);
         heroPin.style.setProperty("--ex", `${ex.toFixed(1)}px`);
         heroPin.style.setProperty("--ey", `${ey.toFixed(1)}px`);
       }
@@ -166,7 +175,10 @@ export function StudioMotion() {
         irisOut.style.setProperty("--ey", "46%");
         M.farOut = Math.hypot(vw / 2, vh * 0.54);
       }
-      if (method) ({ top: M.methodTop, h: M.methodH } = pageBox(method));
+      if (method) {
+        ({ top: M.methodTop, h: M.methodH } = pageBox(method));
+        M.methodPin = one(".pin", method)?.offsetHeight ?? vh;
+      }
     }
 
     let nearest = -1;
@@ -177,11 +189,16 @@ export function StudioMotion() {
 
       // 1. The headline comes closer while the pupil opens into the next scene.
       if (hero && stage && irisIn && y < M.heroTop + M.heroH) {
-        const p = clamp((y - M.heroTop) / (M.heroH - vh));
-        const scale = 1 + p * p * 2.4;
+        const p = clamp((y - M.heroTop) / M.heroRun);
+        const scale = 1 + p * p * (stack ? 1.5 : 2.4);
         stage.style.transform = p > 0 ? `scale(${scale.toFixed(4)})` : "none";
-        const grow = Math.pow(clamp((p - 0.06) / 0.8), 2.3);
-        irisIn.style.setProperty("--r", p > 0.01 ? (M.pupil * scale + grow * M.far * 1.06).toFixed(1) : "0");
+        const grow = Math.pow(clamp((p - 0.06) / (stack ? 0.94 : 0.8)), 2.3);
+        const r = p > 0.01 ? M.pupil * scale + grow * M.far * 1.06 : 0;
+        if (stack) {
+          // A plain round box that is hidden until the visitor scrolls, so it can never cover the first screen.
+          irisIn.style.visibility = r ? "visible" : "hidden";
+          irisIn.style.transform = `scale(${(r / M.dot).toFixed(4)})`;
+        } else irisIn.style.setProperty("--r", r.toFixed(1));
         flip = grow > 0.8;
       }
 
@@ -219,11 +236,24 @@ export function StudioMotion() {
         if (p > 0) flip = Math.pow(out, 1.8) < 0.8;
       }
 
-      tone(y, y < M.workTop + M.workH ? flip : null);
+      // On phones the case studies stack: each card slides over the one before it, which steps back.
+      if (stack && planes.length) {
+        const box = planes.map((plane) => plane.getBoundingClientRect().top);
+        if (box[0] < vh && box[box.length - 1] > -vh) {
+          const height = planes[0].offsetHeight;
+          let back = 0;
+          for (let i = planes.length - 1; i >= 0; i--) {
+            planes[i].style.setProperty("--back", back.toFixed(3));
+            if (i > 0) back += clamp(1 - (box[i] - box[i - 1] - 10) / height);
+          }
+        }
+      }
+
+      tone(y, stack || y < M.workTop + M.workH ? flip : null);
 
       // 6. The method moves sideways while the page holds.
       if (method && slide && y > M.methodTop - vh && y < M.methodTop + M.methodH) {
-        const p = clamp((y - M.methodTop) / (M.methodH - vh));
+        const p = clamp((y - M.methodTop) / (M.methodH - M.methodPin));
         const at = p * (slide.children.length - 1);
         slide.style.setProperty("--sx", (at * vw).toFixed(1));
         bar?.style.setProperty("--p", p.toFixed(3));

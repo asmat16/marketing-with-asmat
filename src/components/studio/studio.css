@@ -892,10 +892,10 @@ html.menu-open { overflow: hidden; }
 [data-scenes] .studio .stage { height: 100svh; min-height: 0; will-change: transform; transform-origin: var(--ex, 50%) var(--ey, 50%); }
 [data-scenes] .studio .iris { display: block; }
 
-[data-scenes] .studio .work { height: calc(var(--n) * 66svh + 110svh); }
-[data-scenes] .studio .work .pin { position: sticky; top: 0; height: 100svh; overflow: hidden; padding-bottom: 0; }
-[data-scenes] .studio .work-head { position: relative; z-index: 3; }
-[data-scenes] .studio .ghost {
+[data-scenes="fly"] .studio .work { height: calc(var(--n) * 66svh + 110svh); }
+[data-scenes="fly"] .studio .work .pin { position: sticky; top: 0; height: 100svh; overflow: hidden; padding-bottom: 0; }
+[data-scenes="fly"] .studio .work-head { position: relative; z-index: 3; }
+[data-scenes="fly"] .studio .ghost {
   position: absolute;
   inset: 0;
   margin: 0;
@@ -909,9 +909,9 @@ html.menu-open { overflow: hidden; }
   will-change: transform, opacity;
   pointer-events: none;
 }
-[data-scenes] .studio .cam { position: absolute; inset: 0; perspective: 1100px; perspective-origin: 50% 46%; }
-[data-scenes] .studio .track { position: absolute; inset: 0; display: block; transform-style: preserve-3d; transform: translate3d(0, 0, calc(var(--z, 0) * 1px)); will-change: transform; }
-[data-scenes] .studio .plane {
+[data-scenes="fly"] .studio .cam { position: absolute; inset: 0; perspective: 1100px; perspective-origin: 50% 46%; }
+[data-scenes="fly"] .studio .track { position: absolute; inset: 0; display: block; transform-style: preserve-3d; transform: translate3d(0, 0, calc(var(--z, 0) * 1px)); will-change: transform; }
+[data-scenes="fly"] .studio .plane {
   --w: min(54vw, 800px, 78svh);
   position: absolute;
   left: 50%;
@@ -923,13 +923,46 @@ html.menu-open { overflow: hidden; }
   will-change: opacity;
   backface-visibility: hidden;
 }
-[data-scenes] .studio .iris-out { --iris: #eaeae7; z-index: 4; }
+[data-scenes="fly"] .studio .iris-out { --iris: #eaeae7; z-index: 4; }
 
 [data-scenes] .studio .method { height: calc(var(--n) * 72svh + 100svh); }
 [data-scenes] .studio .method .pin { position: sticky; top: 0; height: 100svh; overflow: hidden; display: flex; flex-direction: column; padding-bottom: 0; }
 [data-scenes] .studio .slide { flex: 1; display: flex; padding: 0; width: calc(var(--n) * 100vw); transform: translate3d(calc(var(--sx, 0) * -1px), 0, 0); will-change: transform; }
 [data-scenes] .studio .act { flex: 0 0 100vw; min-height: 0; border-top: 0; padding: 0 var(--g) clamp(36px, 6vh, 70px); }
 [data-scenes] .studio .act-n { right: var(--g); top: 6vh; font-size: clamp(200px, 52vh, 620px); transform: translate3d(calc(var(--par, 0) * 1px), 0, 0); }
+
+/* Phones and tablets: the same scenes, built only from sticky boxes and transforms. */
+/* The case studies slide over the open pupil, so there is never an empty dark screen between the two. */
+[data-scenes="stack"] .studio .hero { height: calc(200lvh + 75svh); }
+[data-scenes="stack"] .studio .work { position: relative; z-index: 1; margin-top: calc(-100lvh - 150px); background: linear-gradient(transparent 150px, #111210 150px); }
+[data-scenes="stack"] .studio .hero .pin { height: 100lvh; }
+[data-scenes="stack"] .studio .hero .iris {
+  inset: auto;
+  left: var(--ex, 50%);
+  top: var(--ey, 50%);
+  width: var(--dot, 0);
+  height: var(--dot, 0);
+  margin: calc(var(--dot, 0px) * -.5) 0 0 calc(var(--dot, 0px) * -.5);
+  border-radius: 50%;
+  clip-path: none;
+  visibility: hidden;
+}
+[data-scenes="stack"] .studio .track { display: flex; flex-direction: column; gap: 34svh; width: min(100%, 620px); margin-inline: auto; }
+[data-scenes="stack"] .studio .track::after { content: ""; height: 1px; }
+[data-scenes="stack"] .studio .plane {
+  flex: none;
+  position: sticky;
+  top: calc(var(--hdr) + 12px + var(--i) * 10px);
+  padding-bottom: 20px;
+  border-radius: 10px;
+  background: #111210;
+  transform: scale(calc(1 - var(--back, 0) * .035));
+  transform-origin: 50% 0;
+}
+[data-scenes="stack"] .studio .poster { aspect-ratio: auto; height: min(88vw, 50svh); border-radius: 10px; }
+[data-scenes="stack"] .studio .poster::after { content: ""; position: absolute; inset: 0; background: #111210; opacity: calc(var(--back, 0) * .22); }
+[data-scenes="stack"] .studio .method { height: calc(var(--n) * 58svh + 100svh); }
+[data-scenes="stack"] .studio .act-n { top: 4vh; font-size: min(56vw, 400px); }
 
 /* ---------- small screens ---------- */
 @media (max-width: 1299px) {
@@ -1002,7 +1035,7 @@ html.menu-open { overflow: hidden; }
   .studio .journeys { grid-template-columns: minmax(0, 1fr); gap: 36px; }
   .studio .booking img { display: none; }
 }
-/* Phones and tablets: normal scrolling, and nothing that has to be repainted on every frame. */
+/* Phones and tablets: nothing that has to be repainted on every frame. */
 @media (hover: none), (pointer: coarse), (max-width: 899px) {
   .studio::after { display: none; }
   .studio .hint { display: none; }

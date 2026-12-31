@@ -2,9 +2,10 @@
 
 import { useSyncExternalStore } from "react";
 
-/** The pinned, scroll-driven scenes: computers only. Phones and tablets scroll the page normally. */
-export const SCENES =
-  "(hover: hover) and (pointer: fine) and (min-width: 900px) and (min-height: 541px) and (prefers-reduced-motion: no-preference)";
+/** Scroll scenes need a screen that is tall enough and a visitor who accepts motion. */
+export const TALL = "(min-height: 541px) and (prefers-reduced-motion: no-preference)";
+/** Computers fly through the case studies. Every other tall screen gets a stack of cards ("stack"). */
+export const FLY = "(hover: hover) and (pointer: fine) and (min-width: 900px)";
 export const REDUCED = "(prefers-reduced-motion: reduce)";
 export const TOUCH = "(hover: none), (pointer: coarse), (max-width: 899px)";
 

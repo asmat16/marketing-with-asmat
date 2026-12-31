@@ -6,7 +6,7 @@ import { useRef, type CSSProperties } from "react";
 import gsap from "gsap";
 import { useGSAP } from "@gsap/react";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
-import { SCENES } from "./device";
+import { TALL } from "./device";
 import styles from "./CampaignStory.module.css";
 
 gsap.registerPlugin(useGSAP, ScrollTrigger);
@@ -40,7 +40,7 @@ export function CampaignStory() {
   useGSAP(
     () => {
       const mm = gsap.matchMedia();
-      mm.add(SCENES, () => {
+      mm.add(TALL, () => {
         const captions = gsap.utils.toArray<HTMLElement>("[data-step]");
         gsap.set(captions.slice(1), { y: 24 });
         gsap.set("[data-bar]", { "--grow": 0 });
