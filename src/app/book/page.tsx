@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Image from "next/image";
+import { Calendar } from "@/components/studio/Calendar";
 import { Arrow, BrandMark, Intro, Studio } from "@/components/studio/Studio";
 import { pageMeta, siteConfig } from "@/lib/site";
 
@@ -28,12 +29,7 @@ export default function BookPage() {
         </div>
         <div className="calendar">
           <p><span className="brand"><BrandMark /></span><span className="note">Free 15-minute call</span></p>
-          <iframe
-          title={siteConfig.calendly.eventName}
-          src={`${siteConfig.calendly.eventUrl}?embed=true&${siteConfig.calendly.embedParams}`}
-          width="100%"
-          height="790"
-          />
+          <Calendar />
         </div>
       </div>
     </Studio>

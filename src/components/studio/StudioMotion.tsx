@@ -1,20 +1,13 @@
 "use client";
 
-import { useEffect, useRef, useSyncExternalStore } from "react";
+import { useEffect, useRef } from "react";
 import { usePathname } from "next/navigation";
 import Lenis from "lenis";
-
-/** People who ask for less motion, and screens too short for the pinned scenes (a phone on its side). */
-const CALM = "(prefers-reduced-motion: reduce), (max-height: 540px)";
-const watchCalm = (change: () => void) => {
-  const query = window.matchMedia(CALM);
-  query.addEventListener("change", change);
-  return () => query.removeEventListener("change", change);
-};
+import { REDUCED, SCENES, useMedia } from "./device";
 
 const GAP = 1500;
 const REVEAL =
-  ".rv, .tag, .founder blockquote > *, .head, .cta-l, .wordmark, .svc-list > li, .facts > li, .rows > *, .quotes > figure, .lines > *, .directory > a, .journey-card, .questions > details, .cta-r li";
+  ".rv, .tag, .founder blockquote > *, .head, .cta-l, .wordmark, .svc-list > li, .facts > li, .rows > *, .quotes > figure, .lines > *, .directory > a, .journey-card, .questions > details, .cta-r li, .plane, .act, .bars";
 const clamp = (value: number) => (value < 0 ? 0 : value > 1 ? 1 : value);
 const pageBox = (el: Element) => {
   const rect = el.getBoundingClientRect();
@@ -28,7 +21,8 @@ const pageBox = (el: Element) => {
 export function StudioMotion() {
   const cursor = useRef<HTMLDivElement>(null);
   const pathname = usePathname();
-  const calm = useSyncExternalStore(watchCalm, () => window.matchMedia(CALM).matches, () => false);
+  const calm = useMedia(REDUCED);
+  const scenes = useMedia(SCENES);
 
   useEffect(() => {
     const cur = cursor.current;
@@ -73,17 +67,32 @@ export function StudioMotion() {
       false,
     );
 
-    if (calm) {
+    // The header takes the opposite tone of whatever section is behind it.
+    const darks = all("main > .inv, footer > .inv").map((el) => ({ el, top: 0, h: 0 }));
+    const placeDarks = () => darks.forEach((item) => Object.assign(item, pageBox(item.el)));
+    const tone = (y: number, flip: boolean | null = null) =>
+      root.classList.toggle("on-dark", flip ?? darks.some(({ top, h }) => top <= y + 36 && y + 36 < top + h));
+
+    const html = document.documentElement;
+    if (!scenes) {
       // Put everything back in the normal page flow.
-      delete document.documentElement.dataset.motion;
+      delete html.dataset.scenes;
       all(".stage, .plane").forEach((el) => ["transform", "opacity", "visibility", "pointer-events"].forEach((name) => el.style.removeProperty(name)));
-      flag();
-      listen(window, "scroll", flag);
+    }
+    if (calm) {
+      delete html.dataset.motion;
+      const update = () => {
+        flag();
+        placeDarks();
+        tone(window.scrollY);
+      };
+      update();
+      listen(window, "scroll", update);
       return () => cleanups.forEach((fn) => fn());
     }
 
-    const html = document.documentElement;
     html.dataset.motion = "on";
+    if (scenes) html.dataset.scenes = "on";
     (window as { __studio?: boolean }).__studio = true;
     const fine = window.matchMedia("(hover: hover) and (pointer: fine)").matches;
 
@@ -94,20 +103,20 @@ export function StudioMotion() {
       listen(window, "studio:menu", (event: CustomEvent<boolean>) => (event.detail ? lenis?.stop() : lenis?.start()));
     }
     // ---------- scenes ----------
-    const hero = one(".hero");
+    const hero = scenes ? one(".hero") : null;
     const heroPin = one(".hero .pin");
     const stage = one(".stage");
     const eye = one("[data-eye]");
     const pupil = one(".pupil");
     const irisIn = one(".hero .iris");
-    const work = one(".work");
+    const work = scenes ? one(".work") : null;
     const track = one(".track");
     const cam = one(".cam");
     const planes = all(".plane");
     const ghost = one(".ghost");
     const irisOut = one(".iris-out");
     const count = one(".count b");
-    const method = one(".method");
+    const method = scenes ? one(".method") : null;
     const slide = one(".slide");
     const bar = one(".bar i");
     const numerals = all(".act-n");
@@ -125,6 +134,7 @@ export function StudioMotion() {
       vh = window.innerHeight;
       vw = window.innerWidth;
       pageH = html.scrollHeight;
+      placeDarks();
       [...fills, ...opens].forEach((item) => Object.assign(item, pageBox(item.el)));
       rules.forEach((item) => Object.assign(item, pageBox(item.el.parentElement ?? item.el)));
       drifts.forEach((item) => {
@@ -162,6 +172,7 @@ export function StudioMotion() {
     let nearest = -1;
     function frame(y: number) {
       flag();
+      let flip: boolean | null = null;
       progress?.style.setProperty("--sp", clamp(y / Math.max(1, pageH - vh)).toFixed(4));
 
       // 1. The headline comes closer while the pupil opens into the next scene.
@@ -171,6 +182,7 @@ export function StudioMotion() {
         stage.style.transform = p > 0 ? `scale(${scale.toFixed(4)})` : "none";
         const grow = Math.pow(clamp((p - 0.06) / 0.8), 2.3);
         irisIn.style.setProperty("--r", p > 0.01 ? (M.pupil * scale + grow * M.far * 1.06).toFixed(1) : "0");
+        flip = grow > 0.8;
       }
 
       // 2. Fly through the work, one plane at a time.
@@ -204,7 +216,10 @@ export function StudioMotion() {
         }
         const out = clamp((p - 0.9) / 0.1);
         irisOut?.style.setProperty("--r", out > 0 ? (Math.pow(out, 1.8) * M.farOut * 1.08).toFixed(1) : "0");
+        if (p > 0) flip = Math.pow(out, 1.8) < 0.8;
       }
+
+      tone(y, y < M.workTop + M.workH ? flip : null);
 
       // 6. The method moves sideways while the page holds.
       if (method && slide && y > M.methodTop - vh && y < M.methodTop + M.methodH) {
@@ -564,7 +579,7 @@ export function StudioMotion() {
     }
 
     return () => cleanups.forEach((fn) => fn());
-  }, [pathname, calm]);
+  }, [pathname, calm, scenes]);
 
   return <div ref={cursor} className="cur" aria-hidden="true"><i><b /></i></div>;
 }

@@ -14,7 +14,8 @@ const inter = Inter({
   preload: true,
 });
 
-const motionGate = `if(!matchMedia("(prefers-reduced-motion: reduce), (max-height: 540px)").matches){var d=document.documentElement;d.dataset.motion="on";setTimeout(function(){if(!window.__studio)delete d.dataset.motion},5000)}`;
+// Written out here because the script runs before any other code. Keep in step with SCENES in studio/device.ts.
+const motionGate = `if(!matchMedia("(prefers-reduced-motion: reduce)").matches){var d=document.documentElement;d.dataset.motion="on";if(matchMedia("(hover: hover) and (pointer: fine) and (min-width: 900px) and (min-height: 541px)").matches)d.dataset.scenes="on";setTimeout(function(){if(!window.__studio){delete d.dataset.motion;delete d.dataset.scenes}},3000)}`;
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteConfig.url),

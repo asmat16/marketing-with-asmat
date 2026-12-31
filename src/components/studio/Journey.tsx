@@ -1,8 +1,9 @@
 import Image from "next/image";
 import Link from "next/link";
-import { ViewTransition, type CSSProperties } from "react";
+import type { CSSProperties } from "react";
 import type { CaseStudy } from "@/lib/case-studies";
 import { journeys } from "@/lib/journeys";
+import { Transition } from "./Transition";
 
 /** Split thumbnail: the same picture, grey on the "before" side and in colour on the "after" side. */
 export function JourneyThumb({ study, sizes, still = false }: { study: CaseStudy; sizes: string; /** No page-change animation. */ still?: boolean }) {
@@ -35,7 +36,7 @@ export function JourneyThumb({ study, sizes, still = false }: { study: CaseStudy
       </div>
   );
   if (still) return thumb;
-  return <ViewTransition name={`journey-${study.slug}`} share="morph" update="morph" default="none">{thumb}</ViewTransition>;
+  return <Transition name={`journey-${study.slug}`} share="morph" update="morph" default="none">{thumb}</Transition>;
 }
 
 export function JourneyCard({ study }: { study: CaseStudy }) {

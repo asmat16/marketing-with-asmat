@@ -1,11 +1,12 @@
 import { Geist, Geist_Mono } from "next/font/google";
 import Image from "next/image";
 import Link from "next/link";
-import { Fragment, ViewTransition, type ReactNode } from "react";
+import { Fragment, type ReactNode } from "react";
 import { siteConfig } from "@/lib/site";
 import { Navigation } from "./Navigation";
 import { CaseViewer } from "./CaseViewer";
 import { StudioMotion } from "./StudioMotion";
+import { Transition } from "./Transition";
 import "./studio.css";
 
 const sans = Geist({ subsets: ["latin"], variable: "--studio-sans" });
@@ -96,7 +97,7 @@ export function Studio({ children, booking = false, hero = false }: {
   hero?: boolean;
 }) {
   return (
-    <ViewTransition enter="page" exit="page" default="none">
+    <Transition enter="page" exit="page" default="none">
       <div id="top" className={`studio ${sans.variable} ${mono.variable}${hero ? " home" : ""}`}>
         <Navigation brand={<Brand />} booking={booking} />
         <main>{children}</main>
@@ -192,7 +193,7 @@ export function Studio({ children, booking = false, hero = false }: {
         <CaseViewer />
         <StudioMotion />
       </div>
-    </ViewTransition>
+    </Transition>
   );
 }
 

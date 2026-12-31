@@ -6,6 +6,7 @@ import { useRef, type CSSProperties } from "react";
 import gsap from "gsap";
 import { useGSAP } from "@gsap/react";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
+import { SCENES } from "./device";
 import styles from "./CampaignStory.module.css";
 
 gsap.registerPlugin(useGSAP, ScrollTrigger);
@@ -39,7 +40,7 @@ export function CampaignStory() {
   useGSAP(
     () => {
       const mm = gsap.matchMedia();
-      mm.add("(prefers-reduced-motion: no-preference) and (min-height: 541px)", () => {
+      mm.add(SCENES, () => {
         const captions = gsap.utils.toArray<HTMLElement>("[data-step]");
         gsap.set(captions.slice(1), { y: 24 });
         gsap.set("[data-bar]", { "--grow": 0 });
@@ -110,7 +111,7 @@ export function CampaignStory() {
             </dl>
           </div>
           <div className={styles.chart}>
-            <ol aria-label="Conversion value and cost per sale in each campaign">
+            <ol className="bars" aria-label="Conversion value and cost per sale in each campaign">
               {campaigns.map(({ revenue, cost, kept }, i) => (
                 <li key={cost} data-off={kept ? undefined : ""} style={{ "--share": revenue / highest } as CSSProperties}>
                   <p className={styles.value} data-label>

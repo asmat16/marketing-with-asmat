@@ -63,7 +63,8 @@
 .ads div { position: relative; flex: 0 1 48.75%; aspect-ratio: 4 / 5; max-height: 100%; overflow: hidden; border-radius: 8px; }
 .ads img { object-fit: cover; }
 
-@media (prefers-reduced-motion: reduce), (max-height: 540px) {
+/* Without the pinned scene the story simply reads from top to bottom. */
+@media (prefers-reduced-motion: reduce), (max-height: 540px), (max-width: 899px), (hover: none), (pointer: coarse) {
   .steps { display: grid; gap: 10px; }
   .swap [data-before] { display: none; }
   .ads { position: static; width: 100%; margin-top: 24px; justify-content: flex-start; }
@@ -72,7 +73,7 @@
   .chart ol { height: 380px; }
 }
 
-@media (prefers-reduced-motion: no-preference) and (min-height: 541px) {
+@media (hover: hover) and (pointer: fine) and (min-width: 900px) and (min-height: 541px) and (prefers-reduced-motion: no-preference) {
   .story { height: 380vh; }
   .stage { position: sticky; top: 0; height: 100svh; padding-block: 92px 28px; overflow: clip; }
   .layout { height: 100%; }
@@ -85,19 +86,18 @@
 
 /* Phones: the same bars, lying down. */
 @media (max-width: 899px) {
-  .stage { padding-block: 76px 16px; }
-  .layout { gap: 14px; }
-  .top { grid-template-columns: 1fr; gap: 14px; }
-  .story .top h2 { margin-top: 8px; font-size: clamp(26px, 7.6vw, 48px); }
-  .steps { margin-top: 10px; font-size: 15px; }
+  .stage { padding-block: 64px 56px; }
+  .layout { gap: 26px; }
+  .top { grid-template-columns: 1fr; gap: 26px; }
+  .story .top h2 { margin-top: 12px; font-size: clamp(32px, 9.6vw, 64px); }
+  .steps { margin-top: 18px; font-size: 17px; }
   .totals { grid-template-columns: auto auto; justify-content: space-between; justify-items: start; align-items: end; text-align: left; }
   .totals dt { font-size: 12px; }
   .totals dd, .totals div + div dd { font-size: min(9vw, 44px); }
-  .chart { min-height: 200px; }
-  .chart ol { grid-template-columns: 1fr; grid-auto-rows: minmax(0, 1fr); gap: 4px; }
+  .chart ol { grid-template-columns: 1fr; gap: 16px; height: auto; }
   .chart li {
     display: grid;
-    grid-template: "value cost" auto "bar bar" minmax(3px, 1fr) / 1fr auto;
+    grid-template: "value cost" auto "bar bar" 14px / 1fr auto;
     align-items: baseline;
     gap: 3px 10px;
     height: auto;
@@ -110,7 +110,7 @@
   .cost { position: static; height: auto; padding: 0; border: 0; }
   .cost b { display: none; }
   .cost span { font-size: 12px; }
-  .ads { inset: auto 0 0; width: 100%; height: 54%; justify-content: center; }
+  .ads { margin-top: 28px; }
   .ads div { flex: 0 1 49%; }
 }
 
@@ -120,11 +120,4 @@
   .value span, .cost small { font-size: 9.5px; }
   .cost span { font-size: 11px; }
   .totals dt { font-size: 11px; letter-spacing: -.02em; }
-}
-/* On its side, a phone shows the bars standing up and the ads below them. */
-@media (max-height: 540px) and (max-width: 899px) {
-  .stage { padding-block: 70px 40px; }
-  .chart ol { height: 420px; }
-  .ads { position: static; height: auto; margin-top: 20px; }
-  .ads div { max-width: 260px; }
 }
