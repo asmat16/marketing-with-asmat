@@ -1,6 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
-import type { CSSProperties } from "react";
+import { Fragment, type CSSProperties } from "react";
 import { JsonLd } from "@/components/JsonLd";
 import { AdWall } from "@/components/studio/AdWall";
 import { CampaignStory } from "@/components/studio/CampaignStory";
@@ -26,6 +26,25 @@ const flight = allCases.slice(0, 5);
 const offsets = [[-0.9, 0.3], [1, 0], [-0.6, 0.4], [0.9, 0.1], [-0.9, 0.2]];
 const shortName = (client: string) =>
   client.startsWith("Performance Air") ? "Performance AC" : client.split(" (")[0];
+
+/** Biggest size (as a share of the card width) at which a figure still fits the room it has. */
+const statSize = (figure: string, room: number) => {
+  const width = [...figure].reduce((sum, char) => sum + (char === "." ? 0.27 : char === "1" ? 0.4 : /\d/.test(char) ? 0.56 : 0.64), 0);
+  return Math.min(30, room / width).toFixed(1);
+};
+
+/** The result line on a case study card. Words are separate so they can slide in one after another. */
+function Win({ text, mark }: { text: string; mark?: string }) {
+  return (
+    <span className="poster-win">
+      {text.split(" ").map((word, i) => (
+        <Fragment key={i}>
+          <span className={word === mark ? "mark" : undefined} style={vars({ "--w": i })}>{word}</span>{" "}
+        </Fragment>
+      ))}
+    </span>
+  );
+}
 
 const stats = [
   ["$20M+", "ad spend managed"],
@@ -107,7 +126,7 @@ export default function Home() {
           <div className="cam">
             <div className="track">
               {flight.map((study, i) => {
-                const { tone, photo, from, to, win } = journeys[study.slug];
+                const { tone, photo, from, to, win, mark } = journeys[study.slug];
                 const Before = from[1].startsWith("spent") ? "b" : "s";
                 return (
                   <Link
@@ -118,12 +137,12 @@ export default function Home() {
                     data-tilt
                     data-cursor="View"
                   >
-                    <span className="poster" style={vars({ "--tone": tone })}>
+                    <span className="poster" style={vars({ "--tone": tone, "--mark": mark?.[1] ?? tone, "--stat": statSize(to[0], photo ? 64 : 90) })}>
                       <span className="poster-top">
                         <span>{study.platform}</span>
                         <span>{study.niche.split(" · ")[0]}</span>
                       </span>
-                      {win && <span className="poster-win">{win}</span>}
+                      {win && <Win text={win} mark={mark?.[0]} />}
                       {photo && <Image className="poster-photo" src={photo.src} width={photo.width} height={photo.height} sizes="240px" alt="" />}
                       <span className="poster-fig">
                         <span className="poster-from"><Before>{from[0]}</Before> {from[1]}</span>

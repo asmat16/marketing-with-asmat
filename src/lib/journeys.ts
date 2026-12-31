@@ -14,6 +14,8 @@ export type Journey = {
   change: string;
   /** One bold line about the result, shown inside the box on the home page. */
   win?: string;
+  /** The words in that line to highlight, and the colour they take on a dark label. */
+  mark?: [words: string, color: string];
 };
 
 export const journeys: Record<string, Journey> = {
@@ -24,6 +26,7 @@ export const journeys: Record<string, Journey> = {
     to: ["$44.29", "per sale, over five weeks"],
     change: "Switched off four of seven campaigns and put the money behind the other three.",
     win: "Cut the cost of a sale from $106 to $44 in five weeks.",
+    mark: ["$44", "#8cc4ee"],
   },
   "performance-ac-home-services": {
     tone: "#8cc4ee",
@@ -32,6 +35,7 @@ export const journeys: Record<string, Journey> = {
     to: ["$139", "per booking, ads I kept"],
     change: "Scored every ad on booked appointments instead of form fills.",
     win: "Moved the budget from $370 to $139 bookings in seven weeks.",
+    mark: ["$139", "#f4e04d"],
   },
   "wojo-media-investor-education": {
     tone: "#ff9f80",
@@ -39,6 +43,7 @@ export const journeys: Record<string, Journey> = {
     to: ["$150.1K", "in program sales"],
     change: "Traced all 28 sales back to the ads that started them.",
     win: "Turned $36.4K in ads into $150.1K in program sales in 30 days.",
+    mark: ["$150.1K", "#f4e04d"],
   },
   "the-lovery-jewelry": {
     tone: "#f3b6c6",
@@ -46,6 +51,7 @@ export const journeys: Record<string, Journey> = {
     to: ["$162", "per order, week 16"],
     change: "Showed shoppers the exact pieces they had already looked at.",
     win: "Cut the cost of a jewelry order from $385 to $162 in 16 weeks.",
+    mark: ["$162", "#a5d86e"],
   },
   "keto-food-google-search": {
     tone: "#a5d86e",
@@ -53,6 +59,7 @@ export const journeys: Record<string, Journey> = {
     to: ["CA$633K", "in sales"],
     change: "Protected the brand name, then kept only the keywords that paid back.",
     win: "Turned CA$21K of Google Ads into CA$633K in sales.",
+    mark: ["CA$633K", "#f79cbd"],
   },
   "training-school-google-search": {
     tone: "#f7b944",

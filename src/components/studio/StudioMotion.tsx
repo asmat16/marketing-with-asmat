@@ -225,6 +225,9 @@ export function StudioMotion() {
             plane.style.pointerEvents = depth > -1500 && depth < 320 ? "auto" : "none";
             plane.style.visibility = o === 0 ? "hidden" : "visible";
           }
+          // The words slide in every time a card comes close.
+          if (depth > -1250) plane.classList.toggle("on", o > 0);
+          else if (depth < -1450) plane.classList.remove("on");
           if (depth > -GAP * 0.55) near = i;
         });
         if (count && near !== nearest) {
@@ -244,6 +247,9 @@ export function StudioMotion() {
           let back = 0;
           for (let i = planes.length - 1; i >= 0; i--) {
             planes[i].style.setProperty("--back", back.toFixed(3));
+            // The words slide in every time a card comes up.
+            if (box[i] < vh * 0.66) planes[i].classList.add("on");
+            else if (box[i] > vh * 0.88) planes[i].classList.remove("on");
             if (i > 0) back += clamp(1 - (box[i] - box[i - 1] - 10) / height);
           }
         }
