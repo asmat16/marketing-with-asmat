@@ -28,19 +28,27 @@ Full answers: https://www.marketingwithasmat.pro/llms-full.txt
 - Pixel, Conversions API, GTM, GA4
 - CRM, email, and SMS follow-up
 
-## Start here
-- Case studies with account screenshots: https://www.marketingwithasmat.pro/portfolio
-- Hiring an AI performance marketer in 2027: https://www.marketingwithasmat.pro/blogs/hire-ai-performance-marketer-2027
-- KIMITH apparel: https://www.marketingwithasmat.pro/case-studies/kimith-athleisure
-- Performance AC bookings: https://www.marketingwithasmat.pro/case-studies/performance-ac-home-services
+## Main pages
 - Home: https://www.marketingwithasmat.pro
-- Answers: https://www.marketingwithasmat.pro/#answers
+- Services (media buying, creative, landing pages, tracking): https://www.marketingwithasmat.pro/services
+- Case studies with account screenshots: https://www.marketingwithasmat.pro/portfolio
+- How I work (find the problem, then fix it): https://www.marketingwithasmat.pro/systems
 - Who I help: https://www.marketingwithasmat.pro/who-i-help
-- How I work: https://www.marketingwithasmat.pro/systems
-- Hire a media buyer in the USA: https://www.marketingwithasmat.pro/blogs/hire-media-buyer-usa-meta-google-tiktok
-- E-commerce Meta and Google ads: https://www.marketingwithasmat.pro/blogs/ecommerce-meta-google-ads-that-sell
-- TikTok vs Meta vs Google: https://www.marketingwithasmat.pro/blogs/tiktok-vs-meta-vs-google-ads
-- One system, not five vendors: https://www.marketingwithasmat.pro/blogs/ads-creative-funnel-tracking-one-system
+- Ad diagnostics (find what is holding sales back): https://www.marketingwithasmat.pro/constraints
+- About Asmat Ullah, the founder's story and client reviews: https://www.marketingwithasmat.pro/about
+- Insights, all articles: https://www.marketingwithasmat.pro/blogs
+- Book a free 15-minute call: https://www.marketingwithasmat.pro/book
+- Short answers to common questions: https://www.marketingwithasmat.pro/#answers
+
+## Insights
+- Hiring an AI performance marketer in 2027? Ask these five questions: https://www.marketingwithasmat.pro/blogs/hire-ai-performance-marketer-2027
+- Most Brands Do Not Have an Ad Problem. They Have Gaps in the System: https://www.marketingwithasmat.pro/blogs/ads-creative-funnel-tracking-one-system
+- TikTok vs Meta vs Google Ads for US Brands: Where Spend Should Go: https://www.marketingwithasmat.pro/blogs/tiktok-vs-meta-vs-google-ads
+- How to Hire a Media Buyer in the USA for Meta, Google, and TikTok Ads: https://www.marketingwithasmat.pro/blogs/hire-media-buyer-usa-meta-google-tiktok
+- E-commerce Meta and Google Ads That Sell, Not Just Generate Traffic: https://www.marketingwithasmat.pro/blogs/ecommerce-meta-google-ads-that-sell
+- Cost Per Lead vs Cost Per Booked Appointment: The Number Local Businesses Should Watch: https://www.marketingwithasmat.pro/blogs/cost-per-lead-vs-booked-appointment
+- The Role of an AI Ads Strategist in 2026: How Creative Strategy Beats Ad Spend: https://www.marketingwithasmat.pro/blogs/ai-ads-strategist-creative-beats-ad-spend
+- Stop Blaming the Algorithm: Why You Need a Funnel Optimization Expert Before Running Meta Ads: https://www.marketingwithasmat.pro/blogs/funnel-optimization-expert-before-meta-ads
 
 ## Case studies
 - KIMITH, Cost per purchase cut from $106 to $44 while revenue hit $360K: https://www.marketingwithasmat.pro/case-studies/kimith-athleisure

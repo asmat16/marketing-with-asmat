@@ -76,18 +76,20 @@ export function Fill({ children, className = "" }: { children: string; className
 
 const pages = [
   ["/portfolio", "Case studies"],
+  ["/services", "Services"],
   ["/who-i-help", "Who I help"],
   ["/systems", "How I work"],
   ["/constraints", "Ad diagnostics"],
+  ["/about", "About"],
   ["/blogs", "Insights"],
   ["/book", "Book a call"],
 ];
 
 const services = [
-  ["/systems#ads", "Media buying"],
-  ["/systems#content", "Creative strategy"],
-  ["/systems#funnel", "Offers & landing pages"],
-  ["/systems#tracking", "Tracking & follow-up"],
+  ["/services#ads", "Media buying"],
+  ["/services#creative", "Creative strategy"],
+  ["/services#pages", "Offers & landing pages"],
+  ["/services#tracking", "Tracking & follow-up"],
   ["/portfolio#creative", "UGC and static ads"],
 ];
 

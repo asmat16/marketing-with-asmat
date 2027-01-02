@@ -48,7 +48,7 @@ export function Turnarounds() {
           <span className="l"><span>How I turn</span></span>{" "}
           <span className="l"><span>things around</span></span>
         </h2>
-        <p>I start with the sale and work backward to the ad. Pick a problem to see what I changed for a client.</p>
+        <p>Pick a problem to see what I changed for a client.</p>
       </div>
       <div className={styles.layout}>
         <fieldset className={styles.choices}>

@@ -23,7 +23,7 @@ export default function SystemsPage() {
     <Studio>
       <div className="wrap guide">
         <Intro label="How I work" description="The first question I ask a founder is how much a new customer is worth. That answer shapes everything from the ad brief to the budget.">
-          Start with the <em>sale.</em>
+          Find the problem, <em>then fix it.</em>
         </Intro>
         <div className="lines">
           {steps.map(([id, title, copy]) => (

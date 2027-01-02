@@ -2,6 +2,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { Fragment, type CSSProperties } from "react";
 import { JsonLd } from "@/components/JsonLd";
+import { Bio, FounderStory, Reviews } from "@/components/studio/About";
 import { AdWall } from "@/components/studio/AdWall";
 import { CampaignStory } from "@/components/studio/CampaignStory";
 import { Arrow, BookLink, Fill, Head, Questions, Studio } from "@/components/studio/Studio";
@@ -53,10 +54,10 @@ const stats = [
 ];
 
 const services = [
-  ["01", "Media buying", "I manage budgets and campaigns on Meta and Google, including Search, Shopping and Performance Max. We agree on what you can afford to pay for a customer before we scale.", "/systems#ads", "/portfolio/case-studies/kimith-meta.jpg"],
-  ["02", "Creative strategy", "I turn customer reviews, objections and product launches into ad concepts, scripts and briefs. Each week we test new angles against what’s already selling.", "/systems#content", "/portfolio/creative/kimith-limoncello.jpg"],
-  ["03", "Offers & landing pages", "I follow the click through your Shopify store or booking page. If an ad promises a bundle or a quote, buyers should find it without hunting for it.", "/systems#funnel", "/portfolio/creative/performance-ac-services.jpg"],
-  ["04", "Tracking & follow-up", "I reconcile Meta and Google conversions with orders or booked calls, then build email and SMS follow-up for abandoned carts and unanswered leads.", "/systems#tracking", "/portfolio/case-studies/performance-ac-leadgen.jpg"],
+  ["01", "Media buying", "I manage budgets and campaigns on Meta and Google, including Search, Shopping and Performance Max. We agree on what you can afford to pay for a customer before we scale.", "/services#ads", "/portfolio/case-studies/kimith-meta.jpg"],
+  ["02", "Creative strategy", "I turn customer reviews, objections and product launches into ad concepts, scripts and briefs. Each week we test new angles against what’s already selling.", "/services#creative", "/portfolio/creative/kimith-limoncello.jpg"],
+  ["03", "Offers & landing pages", "I follow the click through your Shopify store or booking page. If an ad promises a bundle or a quote, buyers should find it without hunting for it.", "/services#pages", "/portfolio/creative/performance-ac-services.jpg"],
+  ["04", "Tracking & follow-up", "I reconcile Meta and Google conversions with orders or booked calls, then build email and SMS follow-up for abandoned carts and unanswered leads.", "/services#tracking", "/portfolio/case-studies/performance-ac-leadgen.jpg"],
 ];
 
 const acts = [
@@ -64,13 +65,6 @@ const acts = [
   ["02", "Listen to buyers.", "I look for patterns in customer reviews, support tickets and sales objections. AI helps group similar comments. I go back to the original words before writing a brief."],
   ["03", "Test a reason to buy.", "A product demonstration, a customer story and a price comparison answer different questions. I write the hooks, scripts and briefs around the question most likely to stop a purchase."],
   ["04", "Follow the click.", "I walk through the page on a phone. Does the advertised product appear first? Can buyers see the price and delivery terms? Can a prospect book without waiting for a callback?"],
-];
-
-const values = [
-  ["Honest numbers", "If an ad is losing money, you hear it from me first."],
-  ["Respect for your budget", "I agree on a target with you before I spend more."],
-  ["Plain words", "You get short updates you can read without a glossary."],
-  ["Always learning", "Every test, good or bad, teaches us what to try next."],
 ];
 
 const brands = [...new Set(["KIMITH", "The Lovery", "Performance AC", "Ketolibriyum", "Wojo Media", ...creativeWork.map(({ brand }) => brand)])];
@@ -163,10 +157,9 @@ export default function Home() {
         </div>
       </section>
 
-      <section className="say" data-trail={creativeWork.slice(0, 10).map(({ src }) => src).join(",")}>
-        <div className="trail" aria-hidden="true" />
+      <section className="say">
         <p className="tag">What I do</p>
-        <Fill className="sentence">I start with the sale and work backward to the ad. Media buying, creative, landing pages and tracking, led by me and backed by my team.</Fill>
+        <Fill className="sentence">I find what’s costing you customers, then my team and I fix it. That could be your ads, your offer, your landing page or your tracking. The goal is more revenue from the budget you already have.</Fill>
         <ul className="facts">
           {stats.map(([number, label]) => (
             <li key={label}><b>{number}</b><span>{label}</span></li>
@@ -192,7 +185,7 @@ export default function Home() {
       <section id="services" className="svc">
         <Head lines={["One team", "from ad to order"]}>
           The person on your call leads the work in your ad account.{" "}
-          <Link href="/systems">How I work</Link>
+          <Link href="/services">All services</Link>
         </Head>
         <ul id="capabilities" className="svc-list">
           {services.map(([num, name, text, href, picture]) => (
@@ -214,7 +207,7 @@ export default function Home() {
       <section className="method inv" style={vars({ "--n": acts.length + 1 })}>
         <div className="pin">
           <div className="work-head">
-            <span className="tag">Start with the sale</span>
+            <span className="tag">Find it, then fix it</span>
             <span className="bar"><i /></span>
             <Link href="/systems">The full method <Arrow /></Link>
           </div>
@@ -251,19 +244,8 @@ export default function Home() {
         <Head lines={["In their", "words"]}>
           Founders and agency owners I’ve worked with. Each name links to their LinkedIn profile.
         </Head>
-        <div className="quotes">
-          {testimonials.map((person) => (
-            <figure key={person.id}>
-              <blockquote>“{person.quote}”</blockquote>
-              <figcaption>
-                <a href={person.linkedin}>
-                  <Image src={person.image} width={144} height={144} alt="" />
-                  <span><strong>{person.name} <Arrow /></strong><small>{person.role}</small></span>
-                </a>
-              </figcaption>
-            </figure>
-          ))}
-        </div>
+        <Reviews />
+        <Link className="text-link quotes-more" href="/about#reviews">Read the full reviews <Arrow /></Link>
         <p className="tag strip-tag">Brands I’ve made ads for</p>
         <div className="strip mq">
           {[false, true].map((copy) => (
@@ -277,38 +259,8 @@ export default function Home() {
 
       <section id="about" className="bio">
         <Head lines={["You talk to", "the person", "running your ads"]} />
-        <div className="founder">
-          <p className="tag">The founder’s story</p>
-          <blockquote>
-            <p>When I was building my career, there were moments when I wished someone could sit beside me, understand my challenges, show me what I was missing and help me find a better way forward.</p>
-            <p>I promised myself that if I ever built a company, I would become that person for others.</p>
-            <p>Today, alongside a team of talented people and the most powerful technology of our generation, that’s exactly what I’m building.</p>
-            <footer><strong>Asmat</strong> Founder</footer>
-          </blockquote>
-        </div>
-        <div className="bio-grid">
-          <div className="bio-values">
-            <p className="tag">My vision</p>
-            <p className="bio-vision">Every brand I work with should know what a new customer costs and which ad brought them in.</p>
-            <p className="tag">What I value</p>
-            <dl>
-              {values.map(([name, text]) => (
-                <div key={name}><dt>{name}</dt><dd>{text}</dd></div>
-              ))}
-            </dl>
-          </div>
-          <div className="bio-side">
-            <div className="bio-photo">
-              <Image src="/asmat-portrait.jpg" width={858} height={1024} sizes="(max-width: 899px) 60vw, 300px" alt="Asmat Ullah" />
-            </div>
-            <div className="bio-copy">
-              <p id="direct-answer">I’m Asmat Ullah, founder of Marketing with Asmat, a media buyer and performance marketer. We work remotely with US brands, mostly Shopify stores in apparel, beauty and jewelry, and service businesses that rely on booked calls.</p>
-              <p>I spent four years at an agency helping manage 30+ client accounts at a time. That’s where I learned to ask what happened after the lead came in.</p>
-              <p>I use AI to sort customer feedback and draft creative variations. I choose what to test and where to spend based on your margins, orders and sales conversations.</p>
-              <BookLink>Talk to me</BookLink>
-            </div>
-          </div>
-        </div>
+        <FounderStory />
+        <Bio more />
       </section>
 
       <section className="posts">

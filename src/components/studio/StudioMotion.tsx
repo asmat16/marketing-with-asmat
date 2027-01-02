@@ -397,7 +397,7 @@ export function StudioMotion() {
     const resized = new ResizeObserver(rescan);
     resized.observe(root);
     const changed = new MutationObserver((records) => {
-      if (records.some((record) => record.addedNodes.length && !(record.target as Element).closest?.(".trail, .tile, .count"))) rescan();
+      if (records.some((record) => record.addedNodes.length && !(record.target as Element).closest?.(".tile, .count"))) rescan();
     });
     const main = one("main");
     if (main) changed.observe(main, { childList: true, subtree: true });
@@ -505,56 +505,6 @@ export function StudioMotion() {
           }
         });
         listen(list, "pointerleave", () => peek.classList.remove("on"));
-      });
-
-      // Statement: pictures appear along the pointer's path.
-      all("[data-trail]").forEach((section) => {
-        const urls = (section.dataset.trail ?? "").split(",");
-        const layer = one(".trail", section);
-        if (!layer || !urls[0]) return;
-        const pool: HTMLImageElement[] = [];
-        let next = 0;
-        let used = 0;
-        let lx: number | null = null;
-        let ly = 0;
-        listen(section, "pointermove", (event: PointerEvent) => {
-          const rect = section.getBoundingClientRect();
-          const x = event.clientX - rect.left;
-          const y = event.clientY - rect.top;
-          if (lx === null) {
-            lx = x;
-            ly = y;
-            return;
-          }
-          if (Math.hypot(x - lx, y - ly) < 130) return;
-          const angle = Math.atan2(y - ly, x - lx);
-          lx = x;
-          ly = y;
-          if (pool.length < 7) {
-            const img = document.createElement("img");
-            img.alt = "";
-            img.decoding = "async";
-            layer.appendChild(img);
-            pool.push(img);
-          }
-          const el = pool[next++ % pool.length];
-          el.src = urls[used++ % urls.length];
-          const hw = el.offsetWidth / 2;
-          const hh = el.offsetHeight / 2;
-          const turn = `rotate(${(Math.random() * 14 - 7).toFixed(1)}deg)`;
-          const at = `translate3d(${(x - hw).toFixed(0)}px,${(y - hh).toFixed(0)}px,0) ${turn}`;
-          el.animate(
-            [
-              { transform: `translate3d(${(x - hw - Math.cos(angle) * 40).toFixed(0)}px,${(y - hh - Math.sin(angle) * 40).toFixed(0)}px,0) ${turn} scale(.6)`, opacity: 0 },
-              { transform: `${at} scale(1)`, opacity: 1, offset: 0.18 },
-              { transform: `${at} scale(1)`, opacity: 1, offset: 0.6 },
-              { transform: `translate3d(${(x - hw).toFixed(0)}px,${(y - hh + 50).toFixed(0)}px,0) ${turn} scale(.92)`, opacity: 0 },
-            ],
-            { duration: 1500, easing: "cubic-bezier(.16,1,.3,1)" },
-          );
-        });
-        listen(section, "pointerleave", () => (lx = null));
-        cleanups.push(() => pool.forEach((img) => img.remove()));
       });
 
       // Cards tilt toward the pointer.

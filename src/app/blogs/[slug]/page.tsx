@@ -44,7 +44,7 @@ export default async function BlogPostPage({ params }: Props) {
         <Link className="text-link" href="/blogs">← All insights</Link>
         <Intro label={post.category} description={post.excerpt}>{post.title}</Intro>
         <div className="byline">
-          <p><Link href="/#about">Asmat Ullah</Link> · <time dateTime={post.updatedAt}>{formatBlogDate(post.updatedAt)}</time> · {post.readingMinutes} min read</p>
+          <p><Link href="/about">Asmat Ullah</Link> · <time dateTime={post.updatedAt}>{formatBlogDate(post.updatedAt)}</time> · {post.readingMinutes} min read</p>
           <BlogShare url={`${siteConfig.url}/blogs/${post.slug}`} title={post.title} />
         </div>
         <div className="prose"><BlogMarkdown content={post.content} /></div>

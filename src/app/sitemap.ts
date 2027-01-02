@@ -5,7 +5,8 @@ import { portfolioFolders } from "@/lib/portfolio";
 import { siteConfig } from "@/lib/site";
 
 export default function sitemap(): MetadataRoute.Sitemap {
-  const lastModified = new Date();
+  // The day the main pages last changed. Update it with the content, so search engines can trust it.
+  const lastModified = new Date("2027-01-02");
   return [
     {
       url: siteConfig.url,
@@ -33,6 +34,18 @@ export default function sitemap(): MetadataRoute.Sitemap {
       changeFrequency: "weekly" as const,
       priority: 0.85,
     })),
+    {
+      url: `${siteConfig.url}/services`,
+      lastModified,
+      changeFrequency: "monthly",
+      priority: 0.9,
+    },
+    {
+      url: `${siteConfig.url}/about`,
+      lastModified,
+      changeFrequency: "monthly",
+      priority: 0.8,
+    },
     {
       url: `${siteConfig.url}/systems`,
       lastModified,

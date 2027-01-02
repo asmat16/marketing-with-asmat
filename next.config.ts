@@ -26,6 +26,8 @@ const nextConfig: NextConfig = {
     const system = "/blogs/ads-creative-funnel-tracking-one-system";
     const booked = "/blogs/cost-per-lead-vs-booked-appointment";
     const pairs: [string, string][] = [
+      ["/insights", "/blogs"],
+      ["/blog", "/blogs"],
       ["/hvac-google-ads", "/who-i-help"],
       ["/plumbing-google-ads", "/who-i-help"],
       ["/roofing-google-ads", "/who-i-help"],
