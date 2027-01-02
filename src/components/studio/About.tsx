@@ -55,13 +55,13 @@ export function Bio({ more = false }: { more?: boolean }) {
   );
 }
 
-/** Client reviews. The homepage shows one sentence from each, word for word. The About page shows them whole. */
-export function Reviews({ full = false }: { full?: boolean }) {
+/** Client reviews, shared by the homepage and the About page. */
+export function Reviews() {
   return (
       <div className="quotes">
         {testimonials.map((person) => (
           <figure key={person.id}>
-            <blockquote>“{full ? person.quote : person.excerpt}”</blockquote>
+            <blockquote>“{person.quote}”</blockquote>
             <figcaption>
               <a href={person.linkedin}>
                 <Image src={person.image} width={144} height={144} alt="" />

@@ -245,7 +245,6 @@ export default function Home() {
           Founders and agency owners I’ve worked with. Each name links to their LinkedIn profile.
         </Head>
         <Reviews />
-        <Link className="text-link quotes-more" href="/about#reviews">Read the full reviews <Arrow /></Link>
         <p className="tag strip-tag">Brands I’ve made ads for</p>
         <div className="strip mq">
           {[false, true].map((copy) => (

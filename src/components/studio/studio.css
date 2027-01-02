@@ -480,8 +480,7 @@ html.menu-open { overflow: hidden; }
 .studio .proof .head, .studio .quotes { margin-inline: var(--g); }
 .studio .quotes { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(28px, 3vw, 52px) clamp(28px, 4.4vw, 80px); padding-top: clamp(24px, 2.4vw, 36px); border-top: 1px solid var(--rule); }
 .studio .quotes figure { display: grid; gap: 18px; align-content: space-between; }
-.studio .quotes blockquote { max-width: 46ch; font-size: clamp(16px, 1.2vw, 19px); line-height: 1.5; letter-spacing: -.01em; }
-.studio .quotes-more { margin: clamp(24px, 2.4vw, 36px) var(--g) 0; }
+.studio .quotes blockquote { max-width: 60ch; font-size: clamp(16px, 1.2vw, 19px); line-height: 1.5; letter-spacing: -.01em; }
 .studio blockquote { font-size: clamp(18px, 1.6vw, 27px); line-height: 1.22; letter-spacing: -.022em; }
 .studio .quotes figcaption a { display: flex; align-items: center; gap: 12px; width: fit-content; font-size: 15px; }
 .studio .quotes figcaption img { width: 48px; height: 48px; border-radius: 50%; object-fit: cover; }
@@ -1117,5 +1116,4 @@ html.menu-open { overflow: hidden; }
 .studio .about { padding-bottom: clamp(70px, 9vw, 140px); }
 .studio .about .facts { margin: clamp(48px, 6vw, 96px) 0; }
 .studio .about .quotes { margin-inline: 0; }
-.studio .about .quotes blockquote { max-width: 60ch; }
 .studio #reviews { scroll-margin-top: calc(var(--hdr) + 24px); }

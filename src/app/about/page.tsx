@@ -65,7 +65,7 @@ export default function AboutPage() {
           <Head lines={["In their words"]}>
             Founders and agency owners I’ve worked with. Each name links to their LinkedIn profile.
           </Head>
-          <Reviews full />
+          <Reviews />
         </section>
       </div>
     </Studio>
